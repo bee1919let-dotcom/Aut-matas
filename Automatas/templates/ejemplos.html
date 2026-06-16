@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+
+{% block title %} EJEMPLOS {% endblock %}
+
+{% block body %}
+
+<section class="ejemplos-page">
+  <div class="ejemplos-container">
+
+    <header class="ejemplos-header">
+      <h1>Ejemplos Básicos de Expresiones y Cadenas</h1>
+      <p>
+        En esta sección se muestran ejemplos de lenguajes aceptados y no aceptados
+        por distintos modelos de autómatas. El objetivo es comprender de forma práctica
+        cómo cada tipo de autómata reconoce cadenas según sus reglas.
+      </p>
+    </header>
+
+    <section class="ejemplo-card">
+      <div class="ejemplo-info">
+        <h2>1. AFD: cadenas que terminan en 01</h2>
+        <p>
+          Un autómata finito determinista puede utilizarse para reconocer cadenas binarias
+          que terminan exactamente con la secuencia <strong>01</strong>. Si la cadena finaliza
+          con ese patrón, es aceptada; de lo contrario, es rechazada.
+        </p>
+      </div>
+
+      <div class="lenguaje-ejemplo">
+        <h3>✅ Cadenas aceptadas</h3>
+        <div class="ejemplos-lista aceptadas">
+          <span>01</span>
+          <span>101</span>
+          <span>1101</span>
+          <span>0001</span>
+        </div>
+
+        <h3>❌ Cadenas no aceptadas</h3>
+        <div class="ejemplos-lista rechazadas">
+          <span>00</span>
+          <span>111</span>
+          <span>010</span>
+          <span>1010</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ejemplo-card">
+      <div class="ejemplo-info">
+        <h2>2. Expresión regular: (a|b)*abb</h2>
+        <p>
+          La expresión regular <strong>(a|b)*abb</strong> representa todas las cadenas
+          formadas por los símbolos <strong>a</strong> y <strong>b</strong> que terminan
+          con la secuencia <strong>abb</strong>. Antes de esa terminación puede aparecer
+          cualquier combinación de ambos símbolos.
+        </p>
+      </div>
+
+      <div class="lenguaje-ejemplo">
+        <h3>✅ Cadenas aceptadas</h3>
+        <div class="ejemplos-lista aceptadas">
+          <span>abb</span>
+          <span>aabb</span>
+          <span>bababb</span>
+          <span>bbaabb</span>
+        </div>
+
+        <h3>❌ Cadenas no aceptadas</h3>
+        <div class="ejemplos-lista rechazadas">
+          <span>ab</span>
+          <span>aba</span>
+          <span>aab</span>
+          <span>bbaa</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ejemplo-card">
+      <div class="ejemplo-info">
+        <h2>3. AFND: cadenas que terminan en b</h2>
+        <p>
+          Un autómata finito no determinista puede aceptar una cadena si al menos uno de
+          sus caminos posibles llega a un estado final. En este ejemplo, el lenguaje acepta
+          cadenas sobre el alfabeto <strong>{a,b}</strong> que terminan en <strong>b</strong>.
+        </p>
+      </div>
+
+      <div class="lenguaje-ejemplo">
+        <h3>✅ Cadenas aceptadas</h3>
+        <div class="ejemplos-lista aceptadas">
+          <span>b</span>
+          <span>ab</span>
+          <span>aab</span>
+          <span>bab</span>
+        </div>
+
+        <h3>❌ Cadenas no aceptadas</h3>
+        <div class="ejemplos-lista rechazadas">
+          <span>a</span>
+          <span>aa</span>
+          <span>aba</span>
+          <span>ε</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ejemplo-card">
+      <div class="ejemplo-info">
+        <h2>4. PDA: lenguaje aⁿbⁿ</h2>
+        <p>
+          Un autómata con pila puede reconocer lenguajes donde se necesita memoria.
+          El lenguaje <strong>aⁿbⁿ</strong> contiene cadenas con la misma cantidad de
+          símbolos <strong>a</strong> seguidos por la misma cantidad de símbolos
+          <strong>b</strong>.
+        </p>
+      </div>
+
+      <div class="lenguaje-ejemplo">
+        <h3>✅ Cadenas aceptadas</h3>
+        <div class="ejemplos-lista aceptadas">
+          <span>ab</span>
+          <span>aabb</span>
+          <span>aaabbb</span>
+          <span>aaaabbbb</span>
+        </div>
+
+        <h3>❌ Cadenas no aceptadas</h3>
+        <div class="ejemplos-lista rechazadas">
+          <span>aab</span>
+          <span>abb</span>
+          <span>abab</span>
+          <span>aaabb</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ejemplo-card">
+      <div class="ejemplo-info">
+        <h2>5. Máquina de Turing: palíndromos binarios</h2>
+        <p>
+          Una Máquina de Turing puede reconocer lenguajes más complejos. Un ejemplo clásico
+          es el reconocimiento de palíndromos binarios, es decir, cadenas que se leen igual
+          de izquierda a derecha que de derecha a izquierda.
+        </p>
+      </div>
+
+      <div class="lenguaje-ejemplo">
+        <h3>✅ Cadenas aceptadas</h3>
+        <div class="ejemplos-lista aceptadas">
+          <span>0</span>
+          <span>1</span>
+          <span>00</span>
+          <span>101</span>
+          <span>1001</span>
+        </div>
+
+        <h3>❌ Cadenas no aceptadas</h3>
+        <div class="ejemplos-lista rechazadas">
+          <span>01</span>
+          <span>10</span>
+          <span>110</span>
+          <span>100</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="resumen-ejemplos">
+      <h2>Resumen</h2>
+      <p>
+        Los ejemplos anteriores muestran que cada tipo de autómata reconoce diferentes
+        clases de lenguajes. Los AFD, AFND y expresiones regulares trabajan con lenguajes
+        regulares; los autómatas con pila permiten reconocer lenguajes libres de contexto;
+        y las Máquinas de Turing representan un modelo computacional más general y poderoso.
+      </p>
+    </section>
+
+  </div>
+</section>
+
+<style>
+.ejemplos-page{
+  min-height:100vh;
+  padding:120px 25px 60px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(96,165,250,.10), transparent 32%),
+    radial-gradient(circle at 88% 12%, rgba(52,211,153,.08), transparent 34%),
+    radial-gradient(circle at 76% 84%, rgba(168,85,247,.07), transparent 36%),
+    linear-gradient(135deg, #030b1f, #06142e, #020617);
+}
+
+.ejemplos-container{
+  max-width:1180px;
+  margin:auto;
+  background:#bbd2f0;
+  padding:38px;
+  border-radius:24px;
+  box-shadow:0 12px 35px rgba(16,58,112,.16);
+}
+
+.ejemplos-header{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.tag-ejemplos{
+  display:inline-block;
+  background:#eaf3ff;
+  color:#163a70;
+  padding:9px 18px;
+  border-radius:999px;
+  font-weight:900;
+  margin-bottom:14px;
+}
+
+.ejemplos-header h1{
+  color:#12325d;
+  font-size:42px;
+  margin:0 0 12px;
+}
+
+.ejemplos-header p{
+  max-width:900px;
+  margin:auto;
+  text-align:justify;
+  line-height:1.8;
+  color:#31445f;
+}
+
+.ejemplo-card{
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:28px;
+  align-items:center;
+  background:#eaf3ff;
+  border-left:7px solid #4e8cff;
+  padding:28px;
+  margin:28px 0;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+}
+
+.ejemplo-info h2,
+.resumen-ejemplos h2{
+  color:#163a70;
+  margin-bottom:14px;
+}
+
+.ejemplo-info p,
+.resumen-ejemplos p{
+  text-align:justify;
+  line-height:1.8;
+  color:#334155;
+}
+
+.lenguaje-ejemplo{
+  min-height:240px;
+  background:#f8fbff;
+  border-radius:18px;
+  border:2px solid #d5e6ff;
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px;
+}
+
+.lenguaje-ejemplo h3{
+  color:#163a70;
+  margin:0;
+}
+
+.ejemplos-lista{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.ejemplos-lista span{
+  padding:9px 15px;
+  border-radius:999px;
+  font-weight:900;
+  color:#12325d;
+  box-shadow:0 4px 10px rgba(22,58,112,.10);
+}
+
+.aceptadas span{
+  background:#dcfce7;
+  border:2px solid #16a34a;
+}
+
+.rechazadas span{
+  background:#fee2e2;
+  border:2px solid #dc2626;
+}
+
+.resumen-ejemplos{
+  background:#eaf3ff;
+  padding:28px;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+  border-left:7px solid #163a70;
+}
+
+@media(max-width:850px){
+  .ejemplo-card{
+    grid-template-columns:1fr;
+  }
+
+  .ejemplos-container{
+    padding:22px;
+  }
+
+  .ejemplos-header h1{
+    font-size:32px;
+  }
+}
+</style>
+
+{% endblock %}

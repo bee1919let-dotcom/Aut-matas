@@ -1,0 +1,585 @@
+{% extends "base.html" %}
+
+{% block title %} UNIDAD SEIS {% endblock %}
+
+{% block body %}
+
+<div class="course-app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-mini">⛓️</div>
+      <div>
+        <h2>Autómatas</h2>
+        <p>Teoría que se mueve</p>
+      </div>
+    </div>
+
+    <a class="side-home active" href="/">⌂ Inicio</a>
+
+    <div class="side-section">
+      <span>TEMARIO</span>
+
+      <a href="/unidadU" class="side-unit u1">
+        <b>1</b>
+        <p>Introducción a la Teoría de Lenguajes Formales</p>
+      </a>
+
+      <a href="/unidadD" class="side-unit u2">
+        <b>2</b>
+        <p>Expresiones Regulares</p>
+      </a>
+
+      <a href="/unidadT" class="side-unit u3">
+        <b>3</b>
+        <p>Autómatas Finitos</p>
+      </a>
+
+      <a href="/unidadCu" class="side-unit u4">
+        <b>4</b>
+        <p>Análisis Léxico</p>
+      </a>
+
+      <a href="/unidadC" class="side-unit u5">
+        <b>5</b>
+        <p>Análisis Sintáctico</p>
+      </a>
+
+      <a href="/unidadS" class="side-unit u6">
+        <b>6</b>
+        <p>Máquinas de Turing</p>
+      </a>
+    </div>
+
+    <div class="side-section extras">
+      <span>EXTRAS</span>
+      <a href="/recursos" class="extra-link">📚 Recursos</a>
+    </div>
+  </aside>
+
+
+<section class="unidad-page unidad-6">
+
+  <div class="unidad-container">
+
+    <header class="unidad-header">
+      <span class="tag-unidad">SEXTA UNIDAD</span>
+      <h1>Máquinas de Turing</h1>
+      <p>
+        En esta unidad se estudia la Máquina de Turing como uno de los modelos teóricos más importantes
+        de la computación. Este modelo permite comprender los límites de lo que una máquina puede calcular,
+        reconocer lenguajes y resolver problemas mediante reglas formales.
+      </p>
+    </header>
+
+    <article class="tema-card">
+      <h2>6.1 Definición formal de una Máquina de Turing</h2>
+
+      <p>
+        Una Máquina de Turing es un modelo matemático de computación propuesto por Alan Turing.
+        Su propósito es representar de manera abstracta cómo una máquina puede procesar información
+        siguiendo instrucciones precisas.
+      </p>
+
+      <p>
+        A diferencia de los autómatas finitos, la Máquina de Turing cuenta con una cinta que puede
+        considerarse infinita, una cabeza lectora y escritora, un conjunto de estados y una función
+        de transición que indica qué acción realizar en cada paso.
+      </p>
+
+      <div class="ejemplo-box">
+        <strong>Elementos:</strong>
+        <span>Q: estados</span>
+        <span>Σ: alfabeto de entrada</span>
+        <span>Γ: alfabeto de cinta</span>
+        <span>q0: estado inicial</span>
+        <span>F: estados finales</span>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>Componentes principales de una MT</h2>
+
+      <p>
+        La Máquina de Turing se compone de una cinta dividida en celdas, una cabeza que puede leer
+        y escribir símbolos, y una unidad de control que determina el estado actual de la máquina.
+      </p>
+
+      <div class="componentes-grid">
+        <div>
+          <h3>Cinta</h3>
+          <p>Espacio donde se almacenan símbolos. Puede extenderse indefinidamente.</p>
+          <span>□ 1 0 1 □</span>
+        </div>
+
+        <div>
+          <h3>Cabeza lectora</h3>
+          <p>Lee, escribe y se mueve hacia la izquierda o derecha sobre la cinta.</p>
+          <span>L / R</span>
+        </div>
+
+        <div>
+          <h3>Estados</h3>
+          <p>Representan las situaciones internas de la máquina durante el proceso.</p>
+          <span>q0, q1, qf</span>
+        </div>
+
+        <div>
+          <h3>Transición</h3>
+          <p>Indica qué escribir, hacia dónde moverse y a qué estado cambiar.</p>
+          <span>δ(q,a)</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>Funcionamiento general</h2>
+
+      <p>
+        El funcionamiento de una Máquina de Turing se basa en pasos discretos. En cada paso,
+        la máquina lee el símbolo ubicado bajo la cabeza, consulta su función de transición,
+        escribe un nuevo símbolo, mueve la cabeza hacia la izquierda o derecha y cambia de estado.
+      </p>
+
+      <p>
+        Este proceso continúa hasta que la máquina llega a un estado final o hasta que ya no existe
+        una transición válida. Si llega a un estado de aceptación, la cadena se considera reconocida
+        por la máquina.
+      </p>
+
+      <div class="flujo-turing">
+        <div>Leer símbolo</div>
+        <span>→</span>
+        <div>Escribir</div>
+        <span>→</span>
+        <div>Mover cabeza</div>
+        <span>→</span>
+        <div>Cambiar estado</div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>6.2 Construcción modular de una Máquina de Turing</h2>
+
+      <p>
+        La construcción modular consiste en diseñar una Máquina de Turing a partir de partes pequeñas
+        o módulos que realizan tareas específicas. Cada módulo puede encargarse de una operación simple,
+        como buscar un símbolo, marcar una posición, regresar al inicio o comparar caracteres.
+      </p>
+
+      <p>
+        Esta forma de construcción facilita el diseño de máquinas complejas, ya que permite dividir un
+        problema grande en pasos más simples. En lugar de crear toda la máquina de una sola vez, se
+        combinan módulos que trabajan de manera secuencial.
+      </p>
+
+      <div class="modulos-grid">
+        <div><b>1</b><span>Buscar símbolo</span></div>
+        <div><b>2</b><span>Marcar símbolo leído</span></div>
+        <div><b>3</b><span>Moverse por la cinta</span></div>
+        <div><b>4</b><span>Comparar símbolos</span></div>
+        <div><b>5</b><span>Aceptar o rechazar</span></div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>Ejemplo modular: palíndromos binarios</h2>
+
+      <p>
+        Un ejemplo común de Máquina de Turing es una máquina que reconoce palíndromos binarios.
+        Un palíndromo es una cadena que se lee igual de izquierda a derecha que de derecha a izquierda.
+      </p>
+
+      <p>
+        Para resolver este problema, la máquina puede marcar el primer símbolo, moverse al final de la
+        cadena, comparar el último símbolo, marcarlo si coincide y repetir el proceso hasta verificar
+        toda la cadena.
+      </p>
+
+      <div class="ejemplo-box verde">
+        <strong>Palíndromos aceptados:</strong>
+        <span>0</span>
+        <span>1</span>
+        <span>00</span>
+        <span>101</span>
+        <span>1001</span>
+      </div>
+
+      <div class="ejemplo-box rojo-suave">
+        <strong>No aceptados:</strong>
+        <span>01</span>
+        <span>10</span>
+        <span>110</span>
+        <span>100</span>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>6.3 Lenguajes aceptados por la Máquina de Turing</h2>
+
+      <p>
+        Una Máquina de Turing acepta un lenguaje si puede reconocer todas las cadenas que pertenecen
+        a ese lenguaje. Cuando una cadena pertenece al lenguaje, la máquina llega a un estado de aceptación.
+        Si la cadena no pertenece, puede rechazarla o no detenerse, dependiendo del tipo de lenguaje y de
+        la máquina definida.
+      </p>
+
+      <p>
+        Las Máquinas de Turing pueden reconocer lenguajes más complejos que los autómatas finitos y los
+        autómatas con pila. Por ello, se consideran un modelo muy poderoso dentro de la teoría de la
+        computación.
+      </p>
+
+      <div class="tabla-mt">
+        <div class="th">Modelo</div>
+        <div class="th">Memoria</div>
+        <div class="th">Lenguaje</div>
+
+        <div>Autómata finito</div>
+        <div>No usa memoria extra</div>
+        <div>Lenguajes regulares</div>
+
+        <div>Autómata con pila</div>
+        <div>Pila</div>
+        <div>Lenguajes libres de contexto</div>
+
+        <div>Máquina de Turing</div>
+        <div>Cinta infinita</div>
+        <div>Lenguajes recursivamente enumerables</div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>Importancia de las Máquinas de Turing</h2>
+
+      <p>
+        Las Máquinas de Turing son importantes porque permiten estudiar qué problemas pueden resolverse
+        mediante algoritmos. Además, sirven como base para analizar los límites de la computación, la
+        decidibilidad y la complejidad de los problemas.
+      </p>
+
+      <p>
+        Aunque es un modelo teórico, su impacto es enorme, ya que ayudó a establecer las bases de las
+        computadoras modernas y de la teoría formal de algoritmos.
+      </p>
+
+      <div class="aplicaciones-grid">
+        <div>
+          <h3>Computabilidad</h3>
+          <p>Estudia qué problemas pueden resolverse con algoritmos.</p>
+        </div>
+
+        <div>
+          <h3>Lenguajes formales</h3>
+          <p>Permite analizar lenguajes más complejos.</p>
+        </div>
+
+        <div>
+          <h3>Algoritmos</h3>
+          <p>Modela procesos paso a paso.</p>
+        </div>
+
+        <div>
+          <h3>Fundamento teórico</h3>
+          <p>Sirve como base de la computación moderna.</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="resumen-unidad">
+      <h2>Resumen de la unidad</h2>
+      <p>
+        La Unidad 6 presenta la Máquina de Turing como un modelo fundamental de computación.
+        Se estudian sus componentes, su definición formal, su construcción modular y los lenguajes
+        que puede aceptar. Además, se analiza su importancia para comprender los límites de la
+        computación y la base teórica de los algoritmos modernos.
+      </p>
+    </section>
+
+  </div>
+
+  <section class="mapa-radial-final">
+    <h2>Mapa mental de la Unidad 6</h2>
+
+    <div class="mindmap-radial">
+      <div class="mindmap-line branch-1"></div>
+      <div class="mindmap-line branch-2"></div>
+      <div class="mindmap-line branch-3"></div>
+      <div class="mindmap-line branch-4"></div>
+      <div class="mindmap-line branch-5"></div>
+      <div class="mindmap-line branch-6"></div>
+
+      <div class="mindmap-node center">
+        <h3>Unidad 6</h3>
+        <p>Máquinas de Turing</p>
+      </div>
+
+      <div class="mindmap-node node-1 azul">
+        <h3>6.1 Definición</h3>
+        <p>Modelo matemático para procesar información.</p>
+        <span>MT</span>
+      </div>
+
+      <div class="mindmap-node node-2 morado">
+        <h3>Componentes</h3>
+        <p>Cinta, cabeza, estados y función de transición.</p>
+        <span>Q, Σ, Γ, δ</span>
+      </div>
+
+      <div class="mindmap-node node-3 verde">
+        <h3>6.2 Construcción</h3>
+        <p>Diseño modular mediante tareas simples.</p>
+        <span>Módulos</span>
+      </div>
+
+      <div class="mindmap-node node-4 amarillo">
+        <h3>Ejemplo</h3>
+        <p>Reconocimiento de palíndromos binarios.</p>
+        <span>1001</span>
+      </div>
+
+      <div class="mindmap-node node-5 rojo">
+        <h3>6.3 Lenguajes</h3>
+        <p>Reconoce lenguajes recursivamente enumerables.</p>
+        <span>L(M)</span>
+      </div>
+
+      <div class="mindmap-node node-6 cian">
+        <h3>Importancia</h3>
+        <p>Base teórica de la computación y algoritmos.</p>
+        <span>Computabilidad</span>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<style>
+.unidad-page{
+  min-height:100vh;
+  padding:120px 25px 60px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(96,165,250,.10), transparent 32%),
+    radial-gradient(circle at 88% 12%, rgba(52,211,153,.08), transparent 34%),
+    radial-gradient(circle at 76% 84%, rgba(168,85,247,.07), transparent 36%),
+    linear-gradient(135deg, #030b1f, #06142e, #020617);
+}
+
+.unidad-container{
+  max-width:1180px;
+  margin:auto;
+  background:#bbd2f0;
+  padding:38px;
+  border-radius:24px;
+  box-shadow:0 12px 35px rgba(16,58,112,.16);
+}
+
+.unidad-header{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.tag-unidad{
+  display:inline-block;
+  background:#eaf3ff;
+  color:#163a70;
+  padding:9px 18px;
+  border-radius:999px;
+  font-weight:900;
+  margin-bottom:14px;
+}
+
+.unidad-header h1{
+  color:#12325d;
+  font-size:42px;
+  margin:0 0 12px;
+}
+
+.unidad-header p,
+.tema-card p,
+.resumen-unidad p{
+  text-align:justify;
+  line-height:1.8;
+  color:#334155;
+}
+
+.tema-card,
+.resumen-unidad{
+  background:#eaf3ff;
+  border-left:7px solid #4e8cff;
+  padding:28px;
+  margin:28px 0;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+}
+
+.tema-card h2,
+.resumen-unidad h2{
+  color:#163a70;
+  margin-bottom:14px;
+}
+
+.ejemplo-box{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+  padding:15px;
+  border-radius:16px;
+  background:#dbeafe;
+}
+
+.ejemplo-box strong{
+  color:#12325d;
+}
+
+.ejemplo-box span{
+  background:#f8fbff;
+  color:#12325d;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:900;
+}
+
+.ejemplo-box.verde{
+  background:#dcfce7;
+}
+
+.ejemplo-box.rojo-suave{
+  background:#fee2e2;
+}
+
+.componentes-grid,
+.modulos-grid,
+.aplicaciones-grid{
+  display:grid;
+  gap:16px;
+  margin-top:20px;
+}
+
+.componentes-grid,
+.aplicaciones-grid{
+  grid-template-columns:repeat(4,1fr);
+}
+
+.modulos-grid{
+  grid-template-columns:repeat(5,1fr);
+}
+
+.componentes-grid div,
+.modulos-grid div,
+.aplicaciones-grid div{
+  background:#f8fbff;
+  border:2px solid #d5e6ff;
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 5px 14px rgba(22,58,112,.08);
+}
+
+.componentes-grid h3,
+.aplicaciones-grid h3{
+  color:#163a70;
+  margin:0 0 8px;
+}
+
+.componentes-grid span{
+  display:inline-block;
+  background:#dbeafe;
+  color:#12325d;
+  padding:7px 12px;
+  border-radius:999px;
+  font-weight:900;
+  margin-top:8px;
+}
+
+.componentes-grid p,
+.aplicaciones-grid p{
+  margin:0;
+  line-height:1.6;
+}
+
+.modulos-grid b{
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#163a70;
+  color:white;
+  margin-bottom:10px;
+}
+
+.modulos-grid span{
+  color:#334155;
+  line-height:1.6;
+  font-weight:700;
+}
+
+.flujo-turing{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:22px;
+  padding:20px;
+  border-radius:18px;
+  background:#f8fbff;
+}
+
+.flujo-turing div{
+  padding:14px 22px;
+  border-radius:14px;
+  background:#dbeafe;
+  color:#12325d;
+  font-weight:900;
+  border:2px solid #2563eb;
+}
+
+.flujo-turing span{
+  color:#163a70;
+  font-size:28px;
+  font-weight:900;
+}
+
+.tabla-mt{
+  display:grid;
+  grid-template-columns:1fr 1.2fr 1.6fr;
+  border-radius:16px;
+  overflow:hidden;
+  margin-top:20px;
+}
+
+.tabla-mt div{
+  padding:15px;
+  background:#cbd9eb;
+  border:1px solid #d5e6ff;
+  color:#334155;
+  line-height:1.5;
+}
+
+.tabla-mt .th{
+  background:#163a70;
+  color:white;
+  font-weight:900;
+  text-align:center;
+}
+
+@media(max-width:850px){
+  .unidad-container{
+    padding:22px;
+  }
+
+  .unidad-header h1{
+    font-size:32px;
+  }
+
+  .componentes-grid,
+  .modulos-grid,
+  .aplicaciones-grid,
+  .tabla-mt{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+{% endblock %}

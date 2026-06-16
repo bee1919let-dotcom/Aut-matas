@@ -1,0 +1,523 @@
+{% extends "base.html" %}
+
+{% block title %} UNIDAD CUATRO {% endblock %}
+
+{% block body %}
+
+<div class="course-app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-mini">⛓️</div>
+      <div>
+        <h2>Autómatas</h2>
+        <p>Teoría que se mueve</p>
+      </div>
+    </div>
+
+    <a class="side-home active" href="/">⌂ Inicio</a>
+
+    <div class="side-section">
+      <span>TEMARIO</span>
+
+      <a href="/unidadU" class="side-unit u1">
+        <b>1</b>
+        <p>Introducción a la Teoría de Lenguajes Formales</p>
+      </a>
+
+      <a href="/unidadD" class="side-unit u2">
+        <b>2</b>
+        <p>Expresiones Regulares</p>
+      </a>
+
+      <a href="/unidadT" class="side-unit u3">
+        <b>3</b>
+        <p>Autómatas Finitos</p>
+      </a>
+
+      <a href="/unidadCu" class="side-unit u4">
+        <b>4</b>
+        <p>Análisis Léxico</p>
+      </a>
+
+      <a href="/unidadC" class="side-unit u5">
+        <b>5</b>
+        <p>Análisis Sintáctico</p>
+      </a>
+
+      <a href="/unidadS" class="side-unit u6">
+        <b>6</b>
+        <p>Máquinas de Turing</p>
+      </a>
+    </div>
+
+    <div class="side-section extras">
+      <span>EXTRAS</span>
+      <a href="/recursos" class="extra-link">📚 Recursos</a>
+    </div>
+  </aside>
+
+
+<section class="unidad-page unidad-4">
+
+  <div class="unidad-container">
+
+    <header class="unidad-header">
+      <span class="tag-unidad">CUARTA UNIDAD</span>
+      <h1>Análisis Léxico</h1>
+      <p>
+        En esta unidad se estudia el análisis léxico como la primera fase importante de un compilador.
+        Su función principal es leer el código fuente y dividirlo en unidades significativas llamadas tokens,
+        permitiendo que las siguientes fases del compilador puedan trabajar con una estructura más clara.
+      </p>
+    </header>
+
+    <article class="tema-card">
+      <h2>4.1 Funciones del analizador léxico</h2>
+
+      <p>
+        El analizador léxico es el componente encargado de leer el programa fuente carácter por carácter
+        y agrupar esos caracteres en unidades llamadas tokens. Esta fase elimina elementos innecesarios
+        como espacios en blanco, saltos de línea y comentarios, siempre que no sean relevantes para el
+        análisis del programa.
+      </p>
+
+      <p>
+        También se encarga de detectar errores léxicos, como símbolos inválidos o palabras que no cumplen
+        con las reglas del lenguaje. Además, envía los tokens encontrados al analizador sintáctico para que
+        este pueda verificar la estructura gramatical del programa.
+      </p>
+
+      <div class="ejemplo-box">
+        <strong>Proceso:</strong>
+        <span>Código fuente</span>
+        <span>Caracteres</span>
+        <span>Tokens</span>
+        <span>Análisis sintáctico</span>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>4.2 Componentes léxicos, patrones y lexemas</h2>
+
+      <p>
+        Dentro del análisis léxico existen tres conceptos fundamentales: componente léxico, patrón y lexema.
+        Estos elementos permiten identificar y clasificar correctamente las partes que forman un programa.
+      </p>
+
+      <div class="conceptos-grid">
+        <div>
+          <h3>Componente léxico</h3>
+          <p>
+            Es la categoría general a la que pertenece una unidad del lenguaje, como identificador,
+            número, palabra reservada, operador o delimitador.
+          </p>
+          <span>ID, NUM, IF, OP</span>
+        </div>
+
+        <div>
+          <h3>Patrón</h3>
+          <p>
+            Es la regla que describe la forma que debe tener un lexema para pertenecer a cierto componente
+            léxico.
+          </p>
+          <span>[a-zA-Z][a-zA-Z0-9]*</span>
+        </div>
+
+        <div>
+          <h3>Lexema</h3>
+          <p>
+            Es la secuencia real de caracteres encontrada en el código fuente que coincide con un patrón.
+          </p>
+          <span>contador</span>
+        </div>
+      </div>
+
+      <p>
+        Por ejemplo, en la instrucción <strong>int edad = 20;</strong>, la palabra <strong>int</strong>
+        puede ser una palabra reservada, <strong>edad</strong> un identificador, <strong>=</strong> un
+        operador y <strong>20</strong> un número.
+      </p>
+    </article>
+
+    <article class="tema-card">
+      <h2>4.3 Creación de tabla de tokens</h2>
+
+      <p>
+        La tabla de tokens permite organizar la información obtenida durante el análisis léxico.
+        En ella se registra cada lexema encontrado, el tipo de token al que pertenece y, en algunos casos,
+        información adicional como su posición dentro del código fuente.
+      </p>
+
+      <p>
+        Esta tabla facilita el trabajo del analizador sintáctico, ya que convierte una secuencia de caracteres
+        en una secuencia ordenada de tokens. De esta manera, el compilador puede analizar la estructura del
+        programa de forma más eficiente.
+      </p>
+
+      <div class="tabla-token">
+        <div class="th">Lexema</div>
+        <div class="th">Token</div>
+        <div class="th">Descripción</div>
+
+        <div>int</div>
+        <div>PR</div>
+        <div>Palabra reservada</div>
+
+        <div>edad</div>
+        <div>ID</div>
+        <div>Identificador</div>
+
+        <div>=</div>
+        <div>OP_ASIG</div>
+        <div>Operador de asignación</div>
+
+        <div>20</div>
+        <div>NUM</div>
+        <div>Número entero</div>
+
+        <div>;</div>
+        <div>DEL</div>
+        <div>Delimitador</div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>4.4 Errores léxicos</h2>
+
+      <p>
+        Los errores léxicos ocurren cuando el analizador encuentra una secuencia de caracteres que no
+        pertenece al vocabulario válido del lenguaje. Estos errores pueden ser causados por símbolos
+        desconocidos, identificadores mal escritos, números mal formados o caracteres no permitidos.
+      </p>
+
+      <p>
+        Detectar estos errores es importante porque permite informar al programador sobre problemas en el
+        código antes de continuar con las siguientes fases del compilador. Un buen analizador léxico debe
+        localizar el error y, si es posible, indicar la línea o posición donde ocurrió.
+      </p>
+
+      <div class="errores-grid">
+        <div>
+          <h3>Símbolo inválido</h3>
+          <span>@</span>
+          <p>El carácter no forma parte del lenguaje.</p>
+        </div>
+
+        <div>
+          <h3>Número incorrecto</h3>
+          <span>12.3.4</span>
+          <p>La estructura del número no es válida.</p>
+        </div>
+
+        <div>
+          <h3>Identificador inválido</h3>
+          <span>2variable</span>
+          <p>No cumple el patrón de identificadores.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>4.5 Generadores de analizadores léxicos</h2>
+
+      <p>
+        Los generadores de analizadores léxicos son herramientas que permiten crear analizadores a partir
+        de reglas o patrones definidos por el programador. En lugar de escribir manualmente todo el código
+        del analizador, se especifican los tokens mediante expresiones regulares y la herramienta genera el
+        programa correspondiente.
+      </p>
+
+      <p>
+        Herramientas como Lex, Flex o JFlex son ejemplos de generadores léxicos. Estas herramientas son muy
+        utilizadas en el diseño de compiladores, intérpretes y procesadores de texto porque automatizan una
+        parte importante del análisis del lenguaje.
+      </p>
+
+      <div class="herramientas-lexicas">
+        <div><b>Lex</b><span>Generador clásico para Unix.</span></div>
+        <div><b>Flex</b><span>Versión libre y extendida de Lex.</span></div>
+        <div><b>JFlex</b><span>Generador léxico para Java.</span></div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>4.6 Aplicaciones: caso de estudio</h2>
+
+      <p>
+        El análisis léxico se aplica en compiladores, intérpretes, editores de código, validadores de
+        formularios, motores de búsqueda y herramientas de procesamiento de texto. Cualquier sistema que
+        necesite reconocer patrones dentro de una entrada textual puede beneficiarse de esta técnica.
+      </p>
+
+      <p>
+        Como caso de estudio, puede considerarse un validador de usuarios. El sistema recibe una cadena y
+        verifica si cumple con un patrón determinado, por ejemplo, dos letras, guion bajo, dos números y un
+        símbolo final.
+      </p>
+
+      <div class="ejemplo-box verde">
+        <strong>Caso de estudio:</strong>
+        <span>Usuario válido: AB_12#</span>
+        <span>Patrón: letras + números + símbolo</span>
+        <span>Token: ID_USUARIO</span>
+      </div>
+    </article>
+
+    <section class="resumen-unidad">
+      <h2>Resumen de la unidad</h2>
+      <p>
+        La Unidad 4 explica la función del analizador léxico dentro de un compilador. Se estudian los
+        componentes léxicos, patrones y lexemas, así como la creación de tablas de tokens, la detección
+        de errores léxicos, el uso de generadores como Lex, Flex y JFlex, y sus aplicaciones en problemas
+        reales relacionados con validación y procesamiento de texto.
+      </p>
+    </section>
+
+  </div>
+
+  <section class="mapa-radial-final">
+    <h2>Mapa mental de la Unidad 4</h2>
+
+    <div class="mindmap-radial">
+      <div class="mindmap-line branch-1"></div>
+      <div class="mindmap-line branch-2"></div>
+      <div class="mindmap-line branch-3"></div>
+      <div class="mindmap-line branch-4"></div>
+      <div class="mindmap-line branch-5"></div>
+      <div class="mindmap-line branch-6"></div>
+
+      <div class="mindmap-node center">
+        <h3>Unidad 4</h3>
+        <p>Análisis Léxico</p>
+      </div>
+
+      <div class="mindmap-node node-1 azul">
+        <h3>4.1 Funciones</h3>
+        <p>Lee caracteres y los convierte en tokens.</p>
+        <span>Código → Tokens</span>
+      </div>
+
+      <div class="mindmap-node node-2 morado">
+        <h3>4.2 Conceptos</h3>
+        <p>Componentes léxicos, patrones y lexemas.</p>
+        <span>ID, NUM, OP</span>
+      </div>
+
+      <div class="mindmap-node node-3 verde">
+        <h3>4.3 Tabla de tokens</h3>
+        <p>Organiza lexemas y su clasificación.</p>
+        <span>Lexema | Token</span>
+      </div>
+
+      <div class="mindmap-node node-4 amarillo">
+        <h3>4.4 Errores</h3>
+        <p>Detecta símbolos o cadenas inválidas.</p>
+        <span>12.3.4</span>
+      </div>
+
+      <div class="mindmap-node node-5 rojo">
+        <h3>4.5 Generadores</h3>
+        <p>Herramientas que crean analizadores léxicos.</p>
+        <span>Lex, Flex, JFlex</span>
+      </div>
+
+      <div class="mindmap-node node-6 cian">
+        <h3>4.6 Aplicaciones</h3>
+        <p>Validadores, compiladores y procesamiento de texto.</p>
+        <span>AB_12#</span>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<style>
+.unidad-page{
+  min-height:100vh;
+  padding:120px 25px 60px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(96,165,250,.10), transparent 32%),
+    radial-gradient(circle at 88% 12%, rgba(52,211,153,.08), transparent 34%),
+    radial-gradient(circle at 76% 84%, rgba(168,85,247,.07), transparent 36%),
+    linear-gradient(135deg, #030b1f, #06142e, #020617);
+}
+
+.unidad-container{
+  max-width:1180px;
+  margin:auto;
+  background:#bbd2f0;
+  padding:38px;
+  border-radius:24px;
+  box-shadow:0 12px 35px rgba(16,58,112,.16);
+}
+
+.unidad-header{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.tag-unidad{
+  display:inline-block;
+  background:#eaf3ff;
+  color:#163a70;
+  padding:9px 18px;
+  border-radius:999px;
+  font-weight:900;
+  margin-bottom:14px;
+}
+
+.unidad-header h1{
+  color:#12325d;
+  font-size:42px;
+  margin:0 0 12px;
+}
+
+.unidad-header p,
+.tema-card p,
+.resumen-unidad p{
+  text-align:justify;
+  line-height:1.8;
+  color:#334155;
+}
+
+.tema-card,
+.resumen-unidad{
+  background:#eaf3ff;
+  border-left:7px solid #4e8cff;
+  padding:28px;
+  margin:28px 0;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+}
+
+.tema-card h2,
+.resumen-unidad h2{
+  color:#163a70;
+  margin-bottom:14px;
+}
+
+.ejemplo-box{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+  padding:15px;
+  border-radius:16px;
+  background:#dbeafe;
+}
+
+.ejemplo-box strong{
+  color:#12325d;
+}
+
+.ejemplo-box span{
+  background:#f8fbff;
+  color:#12325d;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:900;
+}
+
+.ejemplo-box.verde{
+  background:#dcfce7;
+}
+
+.conceptos-grid,
+.errores-grid,
+.herramientas-lexicas{
+  display:grid;
+  gap:16px;
+  margin-top:20px;
+}
+
+.conceptos-grid{
+  grid-template-columns:repeat(3,1fr);
+}
+
+.errores-grid,
+.herramientas-lexicas{
+  grid-template-columns:repeat(3,1fr);
+}
+
+.conceptos-grid div,
+.errores-grid div,
+.herramientas-lexicas div{
+  background:#f8fbff;
+  border:2px solid #d5e6ff;
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 5px 14px rgba(22,58,112,.08);
+}
+
+.conceptos-grid h3,
+.errores-grid h3{
+  color:#163a70;
+  margin:0 0 8px;
+}
+
+.conceptos-grid span,
+.errores-grid span,
+.herramientas-lexicas b{
+  display:inline-block;
+  background:#dbeafe;
+  color:#12325d;
+  padding:7px 12px;
+  border-radius:999px;
+  font-weight:900;
+  margin-bottom:8px;
+}
+
+.conceptos-grid p,
+.errores-grid p{
+  margin:0;
+  line-height:1.6;
+}
+
+.tabla-token{
+  display:grid;
+  grid-template-columns:1fr 1fr 1.6fr;
+  border-radius:16px;
+  overflow:hidden;
+  margin-top:20px;
+}
+
+.tabla-token div{
+  padding:15px;
+  background:#cbd9eb;
+  border:1px solid #d5e6ff;
+  color:#334155;
+  line-height:1.5;
+}
+
+.tabla-token .th{
+  background:#163a70;
+  color:white;
+  font-weight:900;
+  text-align:center;
+}
+
+.herramientas-lexicas span{
+  display:block;
+  color:#334155;
+  line-height:1.6;
+}
+
+@media(max-width:850px){
+  .unidad-container{
+    padding:22px;
+  }
+
+  .unidad-header h1{
+    font-size:32px;
+  }
+
+  .conceptos-grid,
+  .errores-grid,
+  .herramientas-lexicas,
+  .tabla-token{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+{% endblock %}

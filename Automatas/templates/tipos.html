@@ -1,0 +1,652 @@
+{% extends "base.html" %}
+
+{% block title %} TIPOS {% endblock %}
+
+{% block body %}
+
+<section class="tipos-page">
+
+  <div class="tipos-container">
+
+    <header class="tipos-header">
+      <h1>Tipos de Autómatas</h1>
+      <p>
+        Los autómatas se clasifican según su forma de procesar entradas, su memoria y el tipo de lenguaje que pueden reconocer.
+        Cada modelo representa un nivel distinto de capacidad computacional dentro de la teoría de lenguajes formales.
+      </p>
+    </header>
+
+    <article class="tipo-card">
+      <div class="tipo-info">
+        <h2>1. Autómata Finito Determinista (AFD)</h2>
+        <p>
+          Un AFD es un modelo donde para cada estado y símbolo de entrada existe una única transición posible.
+          Esto significa que el autómata siempre sabe exactamente a qué estado debe moverse. Por esta razón,
+          su comportamiento es completamente predecible.
+        </p>
+        <p>
+          Este tipo de autómata se utiliza para reconocer lenguajes regulares y es muy importante en el diseño
+          de analizadores léxicos, validadores de cadenas y sistemas que siguen reglas exactas.
+        </p>
+        <p><strong>Ejemplo de lenguaje:</strong> cadenas binarias que terminan en <b>01</b>.</p>
+      </div>
+
+      <div class="afd-diagram">
+        <div class="state start">q0</div>
+        <div class="arrow">0</div>
+        <div class="state">q1</div>
+        <div class="arrow">1</div>
+        <div class="state final">q2</div>
+      </div>
+    </article>
+
+    <article class="tipo-card">
+      <div class="tipo-info">
+        <h2>2. Autómata Finito No Determinista (AFND)</h2>
+        <p>
+          En un AFND pueden existir varias transiciones posibles para un mismo símbolo desde un mismo estado,
+          o incluso puede no existir transición para alguna entrada. A diferencia del determinista, este modelo
+          puede tener más de un camino posible durante el procesamiento de una cadena.
+        </p>
+        <p>
+          Una cadena es aceptada si al menos uno de los caminos posibles llega a un estado final. Aunque parece
+          más flexible que un AFD, ambos reconocen la misma clase de lenguajes: los lenguajes regulares.
+        </p>
+        <p>
+          <strong>Ejemplo:</strong> desde <b>q0</b> se puede permanecer con <b>a,b</b> y también avanzar a
+          <b>q1</b> con <b>b</b>.
+        </p>
+      </div>
+
+      <div class="afnd-diagram">
+
+        <div class="estado q0-afnd">q0</div>
+
+        <div class="estado final-afnd q1-afnd">q1</div>
+
+        <div class="inicio-afnd"></div>
+
+        <div class="loop-q0-afnd">
+          <span>a,b</span>
+        </div>
+
+        <div class="loop-q1-afnd">
+          <span>b</span>
+        </div>
+
+        <div class="flecha-afnd">
+          <span>b</span>
+        </div>
+
+      </div>
+    </article>
+
+    <article class="tipo-card">
+      <div class="tipo-info">
+        <h2>3. AFND con Transiciones ε</h2>
+        <p>
+          Este tipo de autómata permite realizar cambios de estado sin consumir ningún símbolo de entrada.
+          A estas transiciones se les conoce como transiciones épsilon o transiciones vacías.
+        </p>
+        <p>
+          Son útiles para simplificar la construcción de autómatas, especialmente cuando se trabaja con
+          expresiones regulares o cuando se combinan varios autómatas en uno solo.
+        </p>
+        <p><strong>Ejemplo:</strong> pasar de <b>q0</b> a <b>q1</b> usando <b>ε</b>, sin leer caracteres.</p>
+      </div>
+
+      <div class="epsilon-diagram">
+        <div class="state start">q0</div>
+        <div class="arrow epsilon">ε</div>
+        <div class="state">q1</div>
+        <div class="arrow">a</div>
+        <div class="state final">q2</div>
+      </div>
+    </article>
+
+    <article class="tipo-card">
+      <div class="tipo-info">
+        <h2>4. Autómata con Pila (PDA)</h2>
+        <p>
+          Un autómata con pila tiene una memoria auxiliar organizada como pila. Esta memoria permite guardar
+          símbolos temporalmente y recuperarlos en orden inverso, siguiendo el principio de último en entrar,
+          primero en salir.
+        </p>
+        <p>
+          Gracias a esta pila, puede reconocer lenguajes más complejos que los lenguajes regulares, como los
+          lenguajes libres de contexto. Es utilizado como base conceptual para comprender analizadores sintácticos.
+        </p>
+        <p><strong>Ejemplo de lenguaje:</strong> <b>aⁿbⁿ</b>, cadenas con la misma cantidad de <b>a</b> y <b>b</b>.</p>
+      </div>
+
+      <div class="pda-diagram">
+        <div class="input-strip">Entrada: a a b b</div>
+        <div class="machine-box">PDA</div>
+        <div class="stack">
+          <div>A</div>
+          <div>A</div>
+          <div>Z</div>
+        </div>
+        <span class="stack-label">Pila</span>
+      </div>
+    </article>
+
+    <article class="tipo-card">
+      <div class="tipo-info">
+        <h2>5. Máquina de Turing</h2>
+        <p>
+          La Máquina de Turing es uno de los modelos computacionales más importantes. Utiliza una cinta que
+          puede considerarse infinita, una cabeza lectora/escritora y un conjunto de reglas para procesar
+          información paso a paso.
+        </p>
+        <p>
+          Este modelo permite estudiar los límites de lo que puede ser calculado por una máquina. Por ello,
+          es considerado una base teórica de la computación moderna.
+        </p>
+        <p><strong>Ejemplo:</strong> reconocer o transformar cadenas mediante lectura, escritura y movimiento sobre la cinta.</p>
+      </div>
+
+      <div class="turing-diagram">
+        <div class="tape">
+          <span>□</span>
+          <span>a</span>
+          <span>b</span>
+          <span class="active-cell">a</span>
+          <span>□</span>
+        </div>
+        <div class="head">q1 ↑</div>
+      </div>
+    </article>
+
+    <section class="comparativa-tipos">
+      <h2>Comparación General</h2>
+
+      <div class="tabla-tipos">
+        <div class="th">Tipo</div>
+        <div class="th">Memoria</div>
+        <div class="th">Lenguajes que reconoce</div>
+
+        <div>AFD</div>
+        <div>No usa memoria extra</div>
+        <div>Lenguajes regulares</div>
+
+        <div>AFND</div>
+        <div>No usa memoria extra</div>
+        <div>Lenguajes regulares</div>
+
+        <div>AFND-ε</div>
+        <div>No usa memoria extra</div>
+        <div>Lenguajes regulares</div>
+
+        <div>PDA</div>
+        <div>Pila</div>
+        <div>Lenguajes libres de contexto</div>
+
+        <div>Máquina de Turing</div>
+        <div>Cinta infinita</div>
+        <div>Lenguajes recursivamente enumerables</div>
+      </div>
+    </section>
+
+  </div>
+
+</section>
+
+<style>
+.tipos-page{
+  padding:120px 25px 60px;
+  background:transparent;
+  min-height:100vh;
+}
+
+.tipos-container{
+  max-width:1180px;
+  margin:auto;
+  background:#bbd2f0;
+  padding:38px;
+  border-radius:24px;
+  box-shadow:0 12px 35px rgba(16,58,112,.16);
+}
+
+.tipos-header{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.tipos-header h1{
+  color:#12325d;
+  font-size:42px;
+  margin-bottom:12px;
+}
+
+.tipos-header p{
+  max-width:900px;
+  margin:auto;
+  text-align:justify;
+  color:#31445f;
+  line-height:1.8;
+}
+
+.tipo-card{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:28px;
+  align-items:center;
+  background:#eaf3ff;
+  border-left:7px solid #4e8cff;
+  padding:28px;
+  margin:28px 0;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+}
+
+.tipo-info h2,
+.comparativa-tipos h2{
+  color:#163a70;
+  margin-bottom:14px;
+}
+
+.tipo-info p{
+  text-align:justify;
+  line-height:1.8;
+  color:#334155;
+}
+
+/* ============================= */
+/* DIAGRAMAS GENERALES */
+/* ============================= */
+
+.afd-diagram,
+.epsilon-diagram{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  min-height:160px;
+  background:#eaf3ff;
+  border-radius:18px;
+  padding:20px;
+}
+
+.state{
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  color:#12325d;
+  background:#f8fbff;
+  border:4px solid #2563eb;
+  box-shadow:0 0 18px rgba(37,99,235,.20);
+}
+
+.start{
+  border-color:#0ea5e9;
+}
+
+.final{
+  border:6px double #16a34a;
+}
+
+.arrow{
+  color:#163a70;
+  font-weight:900;
+  position:relative;
+}
+
+.arrow::after{
+  content:"→";
+  margin-left:8px;
+  color:#2563eb;
+  font-size:25px;
+}
+
+.epsilon{
+  color:#7c3aed;
+}
+
+/* ============================= */
+/* AFND ESTILO IMAGEN */
+/* ============================= */
+
+.afnd-diagram{
+  position:relative;
+  height:260px;
+  background:#eaf3ff;
+  border-radius:28px;
+  overflow:hidden;
+  border:2px solid #d5e6ff;
+  box-shadow:inset 0 0 18px rgba(22,58,112,.08);
+}
+
+.estado{
+  width:82px;
+  height:82px;
+  border-radius:50%;
+  border:4px solid #2563eb;
+  background:#dbeafe;
+  position:absolute;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:bold;
+  font-size:27px;
+  color:#12325d;
+  z-index:3;
+  box-shadow:0 0 18px rgba(37,99,235,.22);
+}
+
+.q0-afnd{
+  left:85px;
+  top:130px;
+  transform:translateY(-50%);
+}
+
+.q1-afnd{
+  right:85px;
+  top:130px;
+  transform:translateY(-50%);
+}
+
+.final-afnd::after{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:4px double #16a34a;
+  border-radius:50%;
+}
+
+.inicio-afnd{
+  position:absolute;
+  width:62px;
+  height:4px;
+  background:#2563eb;
+  left:23px;
+  top:130px;
+  z-index:1;
+}
+
+.inicio-afnd::after{
+  content:"";
+  position:absolute;
+  right:-2px;
+  top:-7px;
+  border-left:17px solid #2563eb;
+  border-top:9px solid transparent;
+  border-bottom:9px solid transparent;
+}
+
+.flecha-afnd{
+  position:absolute;
+  height:4px;
+  background:#2563eb;
+  left:167px;
+  right:167px;
+  top:130px;
+  z-index:1;
+}
+
+.flecha-afnd::after{
+  content:"";
+  position:absolute;
+  right:-3px;
+  top:-7px;
+  border-left:17px solid #2563eb;
+  border-top:9px solid transparent;
+  border-bottom:9px solid transparent;
+}
+
+.flecha-afnd span{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  top:-38px;
+  font-weight:bold;
+  font-size:28px;
+  color:#2563eb;
+}
+
+.loop-q0-afnd{
+  position:absolute;
+  width:98px;
+  height:118px;
+  left:75px;
+  top:24px;
+  border:4px solid #2563eb;
+  border-radius:50%;
+  background:transparent;
+  z-index:2;
+}
+
+.loop-q0-afnd::before{
+  content:"";
+  position:absolute;
+  width:42px;
+  height:38px;
+  left:-2px;
+  bottom:5px;
+  background:#eaf3ff;
+}
+
+.loop-q0-afnd::after{
+  content:"";
+  position:absolute;
+  left:5px;
+  bottom:14px;
+  border-top:18px solid #2563eb;
+  border-left:10px solid transparent;
+  border-right:10px solid transparent;
+  transform:rotate(22deg);
+}
+
+.loop-q0-afnd span{
+  position:absolute;
+  top:25px;
+  left:24px;
+  font-weight:bold;
+  font-size:25px;
+  color:#2563eb;
+}
+
+.loop-q1-afnd{
+  position:absolute;
+  width:98px;
+  height:118px;
+  right:75px;
+  top:24px;
+  border:4px solid #2563eb;
+  border-radius:50%;
+  background:transparent;
+  z-index:2;
+}
+
+.loop-q1-afnd::before{
+  content:"";
+  position:absolute;
+  width:42px;
+  height:38px;
+  left:-2px;
+  bottom:5px;
+  background:#eaf3ff;
+}
+
+.loop-q1-afnd::after{
+  content:"";
+  position:absolute;
+  left:5px;
+  bottom:14px;
+  border-top:18px solid #2563eb;
+  border-left:10px solid transparent;
+  border-right:10px solid transparent;
+  transform:rotate(22deg);
+}
+
+.loop-q1-afnd span{
+  position:absolute;
+  top:25px;
+  left:42px;
+  font-weight:bold;
+  font-size:25px;
+  color:#2563eb;
+}
+
+/* ============================= */
+/* PDA */
+/* ============================= */
+
+.pda-diagram{
+  min-height:230px;
+  background:#eaf3ff;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.input-strip{
+  background:#dbeafe;
+  padding:10px 18px;
+  border-radius:999px;
+  color:#12325d;
+  font-weight:800;
+}
+
+.machine-box{
+  background:#163a70;
+  color:white;
+  padding:18px 36px;
+  border-radius:16px;
+  font-weight:900;
+  box-shadow:0 0 20px rgba(22,58,112,.25);
+}
+
+.stack{
+  display:flex;
+  flex-direction:column;
+  border:3px solid #2563eb;
+  border-top:none;
+  width:70px;
+  background:#f8fbff;
+}
+
+.stack div{
+  padding:8px;
+  text-align:center;
+  border-top:2px solid #93c5fd;
+  color:#12325d;
+  font-weight:900;
+}
+
+.stack-label{
+  color:#163a70;
+  font-weight:900;
+}
+
+/* ============================= */
+/* TURING */
+/* ============================= */
+
+.turing-diagram{
+  min-height:210px;
+  background:#eaf3ff;
+  border-radius:18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.tape{
+  display:flex;
+}
+
+.tape span{
+  width:62px;
+  height:62px;
+  display:grid;
+  place-items:center;
+  border:2px solid #2563eb;
+  background:#f8fbff;
+  color:#12325d;
+  font-weight:900;
+  font-size:22px;
+}
+
+.active-cell{
+  background:#bfdbfe !important;
+  box-shadow:0 0 18px rgba(37,99,235,.35);
+}
+
+.head{
+  margin-top:14px;
+  color:#163a70;
+  font-size:24px;
+  font-weight:900;
+}
+
+/* ============================= */
+/* TABLA */
+/* ============================= */
+
+.comparativa-tipos{
+  margin-top:36px;
+  background:#eaf3ff;
+  padding:28px;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+}
+
+.tabla-tipos{
+  display:grid;
+  grid-template-columns:1fr 1.2fr 1.6fr;
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.tabla-tipos div{
+  padding:15px;
+  background:#cbd9eb;
+  border:1px solid #d5e6ff;
+  color:#334155;
+}
+
+.tabla-tipos .th{
+  background:#163a70;
+  color:white;
+  font-weight:900;
+  text-align:center;
+}
+
+@media(max-width:850px){
+  .tipo-card{
+    grid-template-columns:1fr;
+  }
+
+  .tabla-tipos{
+    grid-template-columns:1fr;
+  }
+
+  .tipos-container{
+    padding:22px;
+  }
+
+  .tipos-header h1{
+    font-size:32px;
+  }
+
+  .afnd-diagram{
+    height:300px;
+    transform:scale(.9);
+    transform-origin:center;
+  }
+
+  .flecha-afnd{
+    left:155px;
+    right:155px;
+  }
+}
+
+</style>
+
+{% endblock %}

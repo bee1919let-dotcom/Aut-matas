@@ -1,0 +1,610 @@
+{% extends "base.html" %}
+
+{% block title %} UNIDAD CINCO {% endblock %}
+
+{% block body %}
+
+<div class="course-app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-mini">⛓️</div>
+      <div>
+        <h2>Autómatas</h2>
+        <p>Teoría que se mueve</p>
+      </div>
+    </div>
+
+    <a class="side-home active" href="/">⌂ Inicio</a>
+
+    <div class="side-section">
+      <span>TEMARIO</span>
+
+      <a href="/unidadU" class="side-unit u1">
+        <b>1</b>
+        <p>Introducción a la Teoría de Lenguajes Formales</p>
+      </a>
+
+      <a href="/unidadD" class="side-unit u2">
+        <b>2</b>
+        <p>Expresiones Regulares</p>
+      </a>
+
+      <a href="/unidadT" class="side-unit u3">
+        <b>3</b>
+        <p>Autómatas Finitos</p>
+      </a>
+
+      <a href="/unidadCu" class="side-unit u4">
+        <b>4</b>
+        <p>Análisis Léxico</p>
+      </a>
+
+      <a href="/unidadC" class="side-unit u5">
+        <b>5</b>
+        <p>Análisis Sintáctico</p>
+      </a>
+
+      <a href="/unidadS" class="side-unit u6">
+        <b>6</b>
+        <p>Máquinas de Turing</p>
+      </a>
+    </div>
+
+    <div class="side-section extras">
+      <span>EXTRAS</span>
+      <a href="/recursos" class="extra-link">📚 Recursos</a>
+    </div>
+  </aside>
+
+
+
+<section class="unidad-page unidad-5">
+
+  <div class="unidad-container">
+
+    <header class="unidad-header">
+      <span class="tag-unidad">QUINTA UNIDAD</span>
+      <h1>Análisis Sintáctico</h1>
+      <p>
+        En esta unidad se estudia el análisis sintáctico, una fase del compilador encargada de verificar
+        si la secuencia de tokens generada por el analizador léxico cumple con las reglas gramaticales
+        del lenguaje de programación.
+      </p>
+    </header>
+
+    <article class="tema-card">
+      <h2>5.1 Definición y clasificación de gramáticas</h2>
+      <p>
+        Una gramática es un conjunto de reglas que permite definir la estructura válida de un lenguaje.
+        En compiladores, las gramáticas se utilizan para describir cómo deben organizarse los tokens para
+        formar instrucciones correctas.
+      </p>
+      <p>
+        Las gramáticas se clasifican según la jerarquía de Chomsky: tipo 0, tipo 1, tipo 2 y tipo 3.
+        Cada una tiene diferente poder expresivo y se relaciona con distintos modelos de autómatas.
+      </p>
+
+      <div class="ejemplo-box">
+        <strong>Ejemplo:</strong>
+        <span>S → aA</span>
+        <span>A → b</span>
+        <span>Cadena generada: ab</span>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>5.2 Gramáticas Libres de Contexto</h2>
+      <p>
+        Una Gramática Libre de Contexto, también conocida como GLC, es aquella donde las reglas de producción
+        tienen un solo símbolo no terminal del lado izquierdo. Son muy importantes porque permiten representar
+        estructuras comunes de los lenguajes de programación.
+      </p>
+      <p>
+        Las GLC se utilizan para describir instrucciones, expresiones aritméticas, bloques de código,
+        declaraciones y estructuras sintácticas complejas.
+      </p>
+
+      <div class="ejemplo-box verde">
+        <strong>Producciones:</strong>
+        <span>E → E + T</span>
+        <span>E → T</span>
+        <span>T → id</span>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>5.3 Árboles de derivación</h2>
+      <p>
+        Un árbol de derivación representa gráficamente cómo una cadena puede generarse a partir del símbolo
+        inicial de una gramática. Cada nodo interno corresponde a un símbolo no terminal y cada hoja representa
+        un símbolo terminal.
+      </p>
+      <p>
+        Estos árboles ayudan a visualizar la estructura sintáctica de una expresión o instrucción, mostrando
+        claramente qué reglas se aplicaron durante la derivación.
+      </p>
+
+      <div class="arbol-box">
+        <div class="nivel">E</div>
+        <div class="ramas">/ &nbsp;&nbsp; | &nbsp;&nbsp; \</div>
+        <div class="nivel triple">
+          <span>id</span>
+          <span>+</span>
+          <span>id</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>5.4 Formas normales de Chomsky</h2>
+      <p>
+        Las formas normales permiten transformar gramáticas en estructuras más ordenadas y fáciles de analizar.
+        Una de las más importantes es la Forma Normal de Chomsky, donde las producciones tienen reglas con
+        estructura específica.
+      </p>
+      <p>
+        Una gramática en Forma Normal de Chomsky facilita el análisis sintáctico y permite aplicar ciertos
+        algoritmos de reconocimiento de cadenas.
+      </p>
+
+      <div class="ejemplo-box morado">
+        <strong>Forma común:</strong>
+        <span>A → BC</span>
+        <span>A → a</span>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>5.5 Diagramas de sintaxis</h2>
+      <p>
+        Los diagramas de sintaxis son representaciones gráficas de las reglas gramaticales de un lenguaje.
+        Se utilizan para mostrar de manera visual el orden en que deben aparecer los elementos de una instrucción.
+      </p>
+      <p>
+        Son útiles para comprender reglas sintácticas sin depender únicamente de notación formal, ya que muestran
+        caminos posibles que una cadena puede seguir para ser válida.
+      </p>
+
+      <div class="flujo-traductor">
+        <div>if</div>
+        <span>→</span>
+        <div>condición</div>
+        <span>→</span>
+        <div>bloque</div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>5.6 Eliminación de la ambigüedad</h2>
+      <p>
+        Una gramática es ambigua cuando una misma cadena puede tener más de un árbol de derivación válido.
+        Esto representa un problema porque el compilador podría interpretar una instrucción de distintas formas.
+      </p>
+      <p>
+        Para eliminar la ambigüedad se reescriben las reglas de la gramática, definiendo prioridades,
+        asociatividad o estructuras más claras.
+      </p>
+
+      <div class="ejemplo-box amarillo">
+        <strong>Problema:</strong>
+        <span>id + id * id</span>
+        <span>Prioridad: * antes que +</span>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>5.7 Tipos de analizadores sintácticos</h2>
+      <p>
+        Los analizadores sintácticos pueden clasificarse principalmente en descendentes y ascendentes.
+        Los descendentes construyen el árbol desde el símbolo inicial hacia la cadena, mientras que los
+        ascendentes parten de la cadena y buscan llegar al símbolo inicial.
+      </p>
+
+      <div class="comparacion-grid">
+        <div>
+          <h3>Descendente</h3>
+          <p>Parte del símbolo inicial y aplica producciones hasta llegar a la cadena.</p>
+          <span>Top-down</span>
+        </div>
+
+        <div>
+          <h3>Ascendente</h3>
+          <p>Parte de los tokens de entrada e intenta reducirlos al símbolo inicial.</p>
+          <span>Bottom-up</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>5.8 Generación de matriz predictiva</h2>
+      <p>
+        La matriz predictiva se utiliza en analizadores sintácticos LL(1). Esta tabla indica qué producción
+        debe aplicarse según el símbolo no terminal actual y el símbolo de entrada.
+      </p>
+      <p>
+        Para construirla se calculan los conjuntos <strong>FIRST</strong> y <strong>FOLLOW</strong>, los cuales
+        permiten decidir correctamente qué regla aplicar durante el análisis.
+      </p>
+
+      <div class="tabla-token">
+        <div class="th">Concepto</div>
+        <div class="th">Función</div>
+        <div class="th">Ejemplo</div>
+
+        <div>FIRST</div>
+        <div>Símbolos con los que puede iniciar una producción.</div>
+        <div>FIRST(A) = {a, b}</div>
+
+        <div>FOLLOW</div>
+        <div>Símbolos que pueden aparecer después de un no terminal.</div>
+        <div>FOLLOW(A) = {$, +}</div>
+
+        <div>Matriz predictiva</div>
+        <div>Selecciona la producción correcta.</div>
+        <div>M[A, a] = A → aB</div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>5.9 Manejo de errores</h2>
+      <p>
+        El manejo de errores sintácticos permite detectar, reportar y en algunos casos recuperar errores
+        dentro de una cadena de entrada. Su objetivo es evitar que el compilador se detenga completamente
+        ante el primer error encontrado.
+      </p>
+      <p>
+        Algunos métodos de recuperación consisten en descartar símbolos, insertar símbolos esperados o
+        continuar el análisis hasta encontrar un punto seguro.
+      </p>
+
+      <div class="errores-grid">
+        <div>
+          <h3>Error común</h3>
+          <span>Falta ;</span>
+          <p>La instrucción no termina correctamente.</p>
+        </div>
+
+        <div>
+          <h3>Paréntesis</h3>
+          <span>(a + b</span>
+          <p>No se cerró la expresión.</p>
+        </div>
+
+        <div>
+          <h3>Orden inválido</h3>
+          <span>+ id id</span>
+          <p>Los tokens no siguen la gramática.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>5.10 Generadores de analizadores sintácticos</h2>
+      <p>
+        Los generadores de analizadores sintácticos son herramientas que crean automáticamente analizadores
+        a partir de una gramática. Esto facilita el desarrollo de compiladores e intérpretes, ya que evita
+        programar manualmente todo el proceso sintáctico.
+      </p>
+      <p>
+        Ejemplos comunes de estas herramientas son Yacc, Bison y ANTLR. Estas permiten definir reglas
+        gramaticales y generar código capaz de analizar la estructura de un lenguaje.
+      </p>
+
+      <div class="herramientas-lexicas">
+        <div><b>Yacc</b><span>Generador clásico de analizadores sintácticos.</span></div>
+        <div><b>Bison</b><span>Alternativa libre compatible con Yacc.</span></div>
+        <div><b>ANTLR</b><span>Herramienta moderna para lenguajes y gramáticas.</span></div>
+      </div>
+    </article>
+
+    <section class="resumen-unidad">
+      <h2>Resumen de la unidad</h2>
+      <p>
+        La Unidad 5 aborda los fundamentos del análisis sintáctico, las gramáticas, los árboles de derivación,
+        las formas normales, los diagramas de sintaxis, la eliminación de ambigüedad, los tipos de analizadores,
+        el cálculo de FIRST y FOLLOW, el manejo de errores y el uso de generadores sintácticos.
+      </p>
+    </section>
+
+  </div>
+
+  <section class="mapa-radial-final">
+    <h2>Mapa mental de la Unidad 5</h2>
+
+    <div class="mindmap-radial">
+      <div class="mindmap-line branch-1"></div>
+      <div class="mindmap-line branch-2"></div>
+      <div class="mindmap-line branch-3"></div>
+      <div class="mindmap-line branch-4"></div>
+      <div class="mindmap-line branch-5"></div>
+      <div class="mindmap-line branch-6"></div>
+
+      <div class="mindmap-node center">
+        <h3>Unidad 5</h3>
+        <p>Análisis Sintáctico</p>
+      </div>
+
+      <div class="mindmap-node node-1 azul">
+        <h3>Gramáticas</h3>
+        <p>Definen la estructura válida de un lenguaje.</p>
+        <span>S → aA</span>
+      </div>
+
+      <div class="mindmap-node node-2 morado">
+        <h3>GLC</h3>
+        <p>Reglas usadas para representar estructuras de programación.</p>
+        <span>A → α</span>
+      </div>
+
+      <div class="mindmap-node node-3 verde">
+        <h3>Árboles</h3>
+        <p>Muestran cómo se deriva una cadena.</p>
+        <span>E → id + id</span>
+      </div>
+
+      <div class="mindmap-node node-4 amarillo">
+        <h3>FIRST/FOLLOW</h3>
+        <p>Ayudan a construir la matriz predictiva.</p>
+        <span>LL(1)</span>
+      </div>
+
+      <div class="mindmap-node node-5 rojo">
+        <h3>Errores</h3>
+        <p>Detectan y recuperan problemas sintácticos.</p>
+        <span>Falta ;</span>
+      </div>
+
+      <div class="mindmap-node node-6 cian">
+        <h3>Generadores</h3>
+        <p>Automatizan la creación de analizadores.</p>
+        <span>Yacc, Bison, ANTLR</span>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<style>
+.unidad-page{
+  min-height:100vh;
+  padding:120px 25px 60px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(96,165,250,.10), transparent 32%),
+    radial-gradient(circle at 88% 12%, rgba(52,211,153,.08), transparent 34%),
+    radial-gradient(circle at 76% 84%, rgba(168,85,247,.07), transparent 36%),
+    linear-gradient(135deg, #030b1f, #06142e, #020617);
+}
+
+.unidad-container{
+  max-width:1180px;
+  margin:auto;
+  background:#bbd2f0;
+  padding:38px;
+  border-radius:24px;
+  box-shadow:0 12px 35px rgba(16,58,112,.16);
+}
+
+.unidad-header{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.tag-unidad{
+  display:inline-block;
+  background:#eaf3ff;
+  color:#163a70;
+  padding:9px 18px;
+  border-radius:999px;
+  font-weight:900;
+  margin-bottom:14px;
+}
+
+.unidad-header h1{
+  color:#12325d;
+  font-size:42px;
+  margin:0 0 12px;
+}
+
+.unidad-header p,
+.tema-card p,
+.resumen-unidad p{
+  text-align:justify;
+  line-height:1.8;
+  color:#334155;
+}
+
+.tema-card,
+.resumen-unidad{
+  background:#eaf3ff;
+  border-left:7px solid #4e8cff;
+  padding:28px;
+  margin:28px 0;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+}
+
+.tema-card h2,
+.resumen-unidad h2{
+  color:#163a70;
+  margin-bottom:14px;
+}
+
+.ejemplo-box{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+  padding:15px;
+  border-radius:16px;
+  background:#dbeafe;
+}
+
+.ejemplo-box strong{
+  color:#12325d;
+}
+
+.ejemplo-box span{
+  background:#f8fbff;
+  color:#12325d;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:900;
+}
+
+.ejemplo-box.verde{background:#dcfce7;}
+.ejemplo-box.morado{background:#ede9fe;}
+.ejemplo-box.amarillo{background:#fef3c7;}
+
+.arbol-box{
+  margin-top:20px;
+  padding:25px;
+  border-radius:18px;
+  background:#f8fbff;
+  text-align:center;
+  color:#12325d;
+  font-weight:900;
+  border:2px solid #d5e6ff;
+}
+
+.arbol-box .nivel{
+  font-size:28px;
+}
+
+.arbol-box .ramas{
+  font-size:26px;
+  margin:8px 0;
+}
+
+.arbol-box .triple{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  font-size:22px;
+}
+
+.flujo-traductor{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:22px;
+  padding:20px;
+  border-radius:18px;
+  background:#f8fbff;
+}
+
+.flujo-traductor div{
+  padding:14px 22px;
+  border-radius:14px;
+  background:#dbeafe;
+  color:#12325d;
+  font-weight:900;
+  border:2px solid #2563eb;
+}
+
+.flujo-traductor span{
+  color:#163a70;
+  font-size:28px;
+  font-weight:900;
+}
+
+.comparacion-grid,
+.errores-grid,
+.herramientas-lexicas{
+  display:grid;
+  gap:16px;
+  margin-top:20px;
+}
+
+.comparacion-grid{
+  grid-template-columns:repeat(2,1fr);
+}
+
+.errores-grid,
+.herramientas-lexicas{
+  grid-template-columns:repeat(3,1fr);
+}
+
+.comparacion-grid div,
+.errores-grid div,
+.herramientas-lexicas div{
+  background:#f8fbff;
+  border:2px solid #d5e6ff;
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 5px 14px rgba(22,58,112,.08);
+}
+
+.comparacion-grid h3,
+.errores-grid h3{
+  color:#163a70;
+  margin:0 0 8px;
+}
+
+.comparacion-grid span,
+.errores-grid span,
+.herramientas-lexicas b{
+  display:inline-block;
+  background:#dbeafe;
+  color:#12325d;
+  padding:7px 12px;
+  border-radius:999px;
+  font-weight:900;
+  margin-bottom:8px;
+}
+
+.comparacion-grid p,
+.errores-grid p{
+  margin:0;
+  line-height:1.6;
+}
+
+.tabla-token{
+  display:grid;
+  grid-template-columns:1fr 1.4fr 1.2fr;
+  border-radius:16px;
+  overflow:hidden;
+  margin-top:20px;
+}
+
+.tabla-token div{
+  padding:15px;
+  background:#cbd9eb;
+  border:1px solid #d5e6ff;
+  color:#334155;
+  line-height:1.5;
+}
+
+.tabla-token .th{
+  background:#163a70;
+  color:white;
+  font-weight:900;
+  text-align:center;
+}
+
+.herramientas-lexicas span{
+  display:block;
+  color:#334155;
+  line-height:1.6;
+}
+
+@media(max-width:850px){
+  .unidad-container{
+    padding:22px;
+  }
+
+  .unidad-header h1{
+    font-size:32px;
+  }
+
+  .comparacion-grid,
+  .errores-grid,
+  .herramientas-lexicas,
+  .tabla-token{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,111 @@
+{%extends "base.html" %} 
+
+{% block title%} QUE SON {% endblock %}
+
+{% block body %}
+
+
+<div class="historia-preview">
+
+  <div class="section-with-image history-section">
+    <div class="section-copy">
+      <h2>Antecedentes Históricos</h2>
+
+      <p>
+        Aunque la Teoría de Autómatas es una disciplina moderna de la
+        informática, sus antecedentes pueden encontrarse desde la
+        Antigua Grecia. Filósofos e inventores desarrollaron mecanismos
+        automáticos capaces de realizar movimientos por sí mismos,
+        utilizando sistemas de poleas, engranajes y presión de agua.
+      </p>
+
+      <p>
+        Uno de los personajes más destacados fue Herón de Alejandría,
+        matemático e ingeniero griego del siglo I d.C., quien diseñó
+        diversos dispositivos automáticos, como puertas que se abrían
+        solas, figuras mecánicas y sistemas hidráulicos que imitaban
+        acciones humanas. Estos inventos son considerados algunos de
+        los primeros ejemplos de máquinas automáticas.
+      </p>
+
+      <p>
+        Siglos después, el concepto evolucionó gracias a los avances
+        matemáticos y científicos hasta convertirse en una herramienta
+        fundamental para la computación. Durante el siglo XX,
+        investigadores como Alan Turing, Stephen Kleene y Noam Chomsky
+        desarrollaron modelos formales que permitieron estudiar el
+        procesamiento de información y los lenguajes formales.
+      </p>
+
+      <p>
+        Actualmente, la teoría de autómatas constituye una de las bases
+        de las ciencias computacionales y es utilizada en áreas como
+        compiladores, inteligencia artificial, reconocimiento de
+        patrones, robótica y sistemas digitales.
+      </p>
+    </div>
+
+    <div class="section-image">
+      <div class="stacked-images">
+        <img src="{{ url_for('static', filename='imagenes/historia1.jpg') }}" alt="Historia 1">
+        <img src="{{ url_for('static', filename='imagenes/historia.jpg') }}" alt="Historia">
+        <img src="{{ url_for('static', filename='imagenes/historia2.jpg') }}" alt="Historia 2">
+      </div>
+    </div>
+  </div>
+
+
+   <h2>¿Para qué sirven?</h2>
+
+   <p>
+        1. Autómatas Programables (PLC) en la Industria
+Son computadoras especializadas utilizadas en la industria (como plantas de manufactura o líneas de ensamblaje) para automatizar procesos. 
+
+    Para qué sirven: Controlan maquinaria pesada, cintas transportadoras, sistemas de iluminación o temperatura. Reciben datos de sensores, procesan la información y activan motores o válvulas de forma precisa y continua.
+    Ventaja: Permiten adaptar una línea de producción completa simplemente modificando su programa, sin tener que rediseñar el hardware. 
+
+2. Autómatas en Informática y Matemáticas
+En ciencias de la computación, un autómata es un modelo matemático o máquina abstracta (como la Máquina de Turing) que procesa una secuencia de entradas. 
+
+    Para qué sirven: Son el motor fundamental detrás del funcionamiento de los compiladores de lenguajes de programación, el diseño de circuitos electrónicos, la validación de contraseñas y la búsqueda de texto en internet (expresiones regulares). 
+
+3. Autómatas Mecánicos (Robótica e Ingenios)
+Son dispositivos físicos, frecuentemente basados en engranajes y poleas, construidos para imitar los movimientos de seres vivos o realizar trucos escénicos. 
+
+    Para qué sirven: Desde sus orígenes históricos (como los famosos autómatas del Renacimiento) han servido para el entretenimiento, la relojería compleja y como los ancestros directos de la robótica moderna. 
+    </p>
+
+  <div class="section-with-image elements-section">
+    <div class="section-image">
+      <img src="{{ url_for('static', filename='imagenes/elementos.png') }}" alt="Elementos de un autómata">
+    </div>
+
+    <div class="section-copy">
+      <h2>Elementos de un autómata</h2>
+      <p>
+        Como modelo formal (ej. máquina de estados finitos o Autómata Finito Determinista), se compone estrictamente de 5 elementos:
+        1. Conjunto de estados (\(Q\)): Las situaciones posibles en las que puede estar la máquina.
+        2. Alfabeto de entrada(\(\Sigma \)): Los símbolos o datos que la máquina puede recibir.
+        3. Función de transición (\(\delta \)): Regla que indica cómo cambiar de estado al leer una entrada.
+        4. Estado inicial (\(q_{0}\)): El punto de partida.
+        5. Estados de aceptación (\(F\)): Los estados finales que validan si la tarea fue completada correctamente.
+      </p>
+    </div>
+  </div>
+
+
+  <p>En la Industria, los autómatas físicos (PLC) se componen de elementos como CPU, memoria, módulos de entrada/salida, interfaces de comunicación y software de programación. 
+    Conocidos como autómatas programables (PLC), 
+    integran hardware industrial:
+    1. CPU y Memoria para ejecutar software de control en tiempo real.
+    2. Módulos de Entrada/Salida para interactuar con sensores y maquinaria.</p>
+
+</div>
+
+<style>
+h2{
+  color:#1e3a5f !important;
+}
+</style>
+
+{% endblock %}

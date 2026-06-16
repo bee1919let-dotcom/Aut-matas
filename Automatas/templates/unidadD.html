@@ -1,0 +1,481 @@
+{% extends "base.html" %}
+
+{% block title %} UNIDAD DOS {% endblock %}
+
+{% block body %}
+<div class="course-app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-mini">⛓️</div>
+      <div>
+        <h2>Autómatas</h2>
+        <p>Teoría que se mueve</p>
+      </div>
+    </div>
+
+    <a class="side-home active" href="/">⌂ Inicio</a>
+
+    <div class="side-section">
+      <span>TEMARIO</span>
+
+      <a href="/unidadU" class="side-unit u1">
+        <b>1</b>
+        <p>Introducción a la Teoría de Lenguajes Formales</p>
+      </a>
+
+      <a href="/unidadD" class="side-unit u2">
+        <b>2</b>
+        <p>Expresiones Regulares</p>
+      </a>
+
+      <a href="/unidadT" class="side-unit u3">
+        <b>3</b>
+        <p>Autómatas Finitos</p>
+      </a>
+
+      <a href="/unidadCu" class="side-unit u4">
+        <b>4</b>
+        <p>Análisis Léxico</p>
+      </a>
+
+      <a href="/unidadC" class="side-unit u5">
+        <b>5</b>
+        <p>Análisis Sintáctico</p>
+      </a>
+
+      <a href="/unidadS" class="side-unit u6">
+        <b>6</b>
+        <p>Máquinas de Turing</p>
+      </a>
+    </div>
+
+    <div class="side-section extras">
+      <span>EXTRAS</span>
+      <a href="/recursos" class="extra-link">📚 Recursos</a>
+    </div>
+  </aside>
+
+
+<section class="unidad-page unidad-2">
+
+  <div class="unidad-container">
+
+    <header class="unidad-header">
+      <span class="tag-unidad">SEGUNDA UNIDAD</span>
+      <h1>Expresiones Regulares</h1>
+      <p>
+        En esta unidad se estudian las expresiones regulares como una herramienta formal
+        para describir lenguajes regulares. Su importancia radica en que permiten representar
+        patrones de cadenas de manera compacta, clara y útil para aplicaciones como validadores,
+        buscadores, analizadores léxicos y compiladores.
+      </p>
+    </header>
+
+    <article class="tema-card">
+      <h2>2.1 Definición formal de una Expresión Regular</h2>
+
+      <p>
+        Una expresión regular es una notación formal que permite describir conjuntos de cadenas
+        sobre un alfabeto determinado. Dicho de otra manera, una expresión regular representa
+        un lenguaje regular mediante símbolos, operadores y reglas de construcción.
+      </p>
+
+      <p>
+        Si se tiene un alfabeto Σ, las expresiones regulares se forman a partir de símbolos de
+        ese alfabeto y de operadores como la unión, concatenación y cerradura de Kleene. Estas
+        operaciones permiten construir patrones simples o complejos que pueden reconocer cadenas
+        específicas.
+      </p>
+
+      <div class="ejemplo-box">
+        <strong>Ejemplo:</strong>
+        <span>Σ = {a, b}</span>
+        <span>a</span>
+        <span>b</span>
+        <span>a|b</span>
+        <span>(a|b)*</span>
+      </div>
+
+      <p>
+        La expresión <strong>(a|b)*</strong> representa todas las cadenas posibles formadas
+        por los símbolos <strong>a</strong> y <strong>b</strong>, incluyendo la cadena vacía.
+      </p>
+    </article>
+
+    <article class="tema-card">
+      <h2>Operadores básicos de las Expresiones Regulares</h2>
+
+      <p>
+        Las expresiones regulares utilizan operadores que permiten combinar símbolos y construir
+        lenguajes más amplios. Los más importantes son la unión, la concatenación y la cerradura.
+      </p>
+
+      <div class="operadores-grid">
+        <div>
+          <b>Unión</b>
+          <span>a|b</span>
+          <p>Indica que puede aparecer <strong>a</strong> o <strong>b</strong>.</p>
+        </div>
+
+        <div>
+          <b>Concatenación</b>
+          <span>ab</span>
+          <p>Indica que primero aparece <strong>a</strong> y después <strong>b</strong>.</p>
+        </div>
+
+        <div>
+          <b>Cerradura de Kleene</b>
+          <span>a*</span>
+          <p>Indica cero o más repeticiones del símbolo <strong>a</strong>.</p>
+        </div>
+
+        <div>
+          <b>Cerradura positiva</b>
+          <span>a+</span>
+          <p>Indica una o más repeticiones del símbolo <strong>a</strong>.</p>
+        </div>
+
+        <div>
+          <b>Opcional</b>
+          <span>a?</span>
+          <p>Indica que el símbolo <strong>a</strong> puede aparecer cero o una vez.</p>
+        </div>
+
+        <div>
+          <b>Agrupación</b>
+          <span>(ab)*</span>
+          <p>Permite aplicar operadores a una expresión completa.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>2.2 Diseño de Expresiones Regulares</h2>
+
+      <p>
+        Diseñar una expresión regular consiste en identificar el patrón que deben cumplir las
+        cadenas de un lenguaje. Para lograrlo, primero se define el alfabeto, después se analizan
+        las condiciones que deben cumplir las cadenas y finalmente se construye una expresión que
+        represente esas reglas.
+      </p>
+
+      <p>
+        Por ejemplo, si se desea construir una expresión regular para cadenas binarias que terminen
+        en <strong>01</strong>, se debe permitir cualquier combinación previa de ceros y unos,
+        pero obligar a que los últimos dos símbolos sean exactamente <strong>01</strong>.
+      </p>
+
+      <div class="ejemplo-box verde">
+        <strong>Ejemplo:</strong>
+        <span>Lenguaje: cadenas que terminan en 01</span>
+        <span>ER: (0|1)*01</span>
+      </div>
+
+      <p>
+        Esta expresión acepta cadenas como <strong>01</strong>, <strong>101</strong>,
+        <strong>1101</strong> y <strong>0001</strong>, pero rechaza cadenas como
+        <strong>10</strong>, <strong>111</strong> o <strong>010</strong>.
+      </p>
+    </article>
+
+    <article class="tema-card">
+      <h2>Ejemplos de diseño de ER</h2>
+
+      <p>
+        Las expresiones regulares pueden representar distintos tipos de reglas. Algunas permiten
+        cadenas que comienzan con cierto símbolo, otras que terminan con una secuencia específica,
+        y otras que contienen repeticiones controladas.
+      </p>
+
+      <div class="tabla-ejemplos-er">
+        <div class="th">Lenguaje</div>
+        <div class="th">Expresión Regular</div>
+        <div class="th">Ejemplos aceptados</div>
+
+        <div>Cadenas sobre {a,b} que terminan en b</div>
+        <div>(a|b)*b</div>
+        <div>b, ab, aab, bab</div>
+
+        <div>Cadenas que contienen solo ceros</div>
+        <div>0*</div>
+        <div>ε, 0, 00, 000</div>
+
+        <div>Cadenas que empiezan con a y terminan con b</div>
+        <div>a(a|b)*b</div>
+        <div>ab, aab, abb, aaab</div>
+
+        <div>Cadenas que terminan en abb</div>
+        <div>(a|b)*abb</div>
+        <div>abb, aabb, bababb</div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>2.3 Aplicaciones en problemas reales</h2>
+
+      <p>
+        Las expresiones regulares no solo se utilizan en teoría de lenguajes, también tienen
+        aplicaciones prácticas en el desarrollo de software. Son muy útiles para buscar, validar,
+        filtrar o transformar texto de forma automática.
+      </p>
+
+      <p>
+        En los compiladores, las expresiones regulares se utilizan durante el análisis léxico para
+        identificar tokens como identificadores, números, palabras reservadas y operadores. También
+        se usan en formularios web para validar correos electrónicos, contraseñas, números telefónicos
+        o matrículas.
+      </p>
+
+      <div class="aplicaciones-grid">
+        <div>
+          <h3>Validación de datos</h3>
+          <p>Permiten revisar correos, teléfonos, matrículas y contraseñas.</p>
+        </div>
+
+        <div>
+          <h3>Búsqueda de texto</h3>
+          <p>Ayudan a encontrar patrones dentro de documentos o bases de datos.</p>
+        </div>
+
+        <div>
+          <h3>Compiladores</h3>
+          <p>Identifican tokens durante la fase de análisis léxico.</p>
+        </div>
+
+        <div>
+          <h3>Procesamiento de archivos</h3>
+          <p>Sirven para limpiar, filtrar o transformar información textual.</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="resumen-unidad">
+      <h2>Resumen de la unidad</h2>
+      <p>
+        La Unidad 2 explica qué son las expresiones regulares, cómo se definen formalmente
+        y cómo se diseñan para representar lenguajes regulares. También muestra que estas
+        expresiones son fundamentales tanto en la teoría de autómatas como en aplicaciones
+        reales, especialmente en validación de datos, búsqueda de patrones y construcción de
+        analizadores léxicos.
+      </p>
+    </section>
+
+  </div>
+
+  <section class="mapa-mental-final">
+    <h2>CUADRO DE LA UNIDAD</h2>
+
+    <div class="mindmap">
+      <div class="mind-center">
+        <h3>Unidad Dos</h3>
+        <p>Expresiones Regulares</p>
+      </div>
+
+      <div class="mind-branches">
+        <div class="mind-card azul">
+          <h3>Definición formal</h3>
+          <p>Representan lenguajes regulares mediante símbolos y operadores.</p>
+          <span>(a|b)*</span>
+        </div>
+
+        <div class="mind-card verde">
+          <h3>Operadores</h3>
+          <p>Unión, concatenación, cerradura, positiva y opcional.</p>
+          <span>| · * + ?</span>
+        </div>
+
+        <div class="mind-card morado">
+          <h3>Diseño de ER</h3>
+          <p>Se identifica el patrón y se construye una expresión.</p>
+          <span>(0|1)*01</span>
+        </div>
+
+        <div class="mind-card amarillo">
+          <h3>Lenguajes</h3>
+          <p>Describen conjuntos de cadenas aceptadas.</p>
+          <span>L = {abb, aabb}</span>
+        </div>
+
+        <div class="mind-card rojo">
+          <h3>Aplicaciones</h3>
+          <p>Validación, búsqueda, compiladores y análisis léxico.</p>
+          <span>Tokens</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<style>
+.unidad-page{
+  min-height:100vh;
+  padding:120px 25px 60px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(96,165,250,.10), transparent 32%),
+    radial-gradient(circle at 88% 12%, rgba(52,211,153,.08), transparent 34%),
+    radial-gradient(circle at 76% 84%, rgba(168,85,247,.07), transparent 36%),
+    linear-gradient(135deg, #030b1f, #06142e, #020617);
+}
+
+.unidad-container{
+  max-width:1180px;
+  margin:auto;
+  background:#bbd2f0;
+  padding:38px;
+  border-radius:24px;
+  box-shadow:0 12px 35px rgba(16,58,112,.16);
+}
+
+.unidad-header{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.tag-unidad{
+  display:inline-block;
+  background:#eaf3ff;
+  color:#163a70;
+  padding:9px 18px;
+  border-radius:999px;
+  font-weight:900;
+  margin-bottom:14px;
+}
+
+.unidad-header h1{
+  color:#12325d;
+  font-size:42px;
+  margin:0 0 12px;
+}
+
+.unidad-header p,
+.tema-card p,
+.resumen-unidad p{
+  text-align:justify;
+  line-height:1.8;
+  color:#334155;
+}
+
+.tema-card,
+.resumen-unidad{
+  background:#eaf3ff;
+  border-left:7px solid #4e8cff;
+  padding:28px;
+  margin:28px 0;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+}
+
+.tema-card h2,
+.resumen-unidad h2{
+  color:#163a70;
+  margin-bottom:14px;
+}
+
+.ejemplo-box{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+  padding:15px;
+  border-radius:16px;
+  background:#dbeafe;
+}
+
+.ejemplo-box strong{
+  color:#12325d;
+}
+
+.ejemplo-box span{
+  background:#f8fbff;
+  color:#12325d;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:900;
+}
+
+.ejemplo-box.verde{
+  background:#dcfce7;
+}
+
+.operadores-grid,
+.aplicaciones-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:20px;
+}
+
+.operadores-grid div,
+.aplicaciones-grid div{
+  background:#f8fbff;
+  border:2px solid #d5e6ff;
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 5px 14px rgba(22,58,112,.08);
+}
+
+.operadores-grid b,
+.aplicaciones-grid h3{
+  display:block;
+  color:#163a70;
+  margin-bottom:8px;
+}
+
+.operadores-grid span{
+  display:inline-block;
+  background:#dbeafe;
+  color:#12325d;
+  padding:7px 12px;
+  border-radius:999px;
+  font-weight:900;
+  margin-bottom:8px;
+}
+
+.operadores-grid p,
+.aplicaciones-grid p{
+  margin:0;
+  line-height:1.6;
+}
+
+.tabla-ejemplos-er{
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1.3fr;
+  border-radius:16px;
+  overflow:hidden;
+  margin-top:20px;
+}
+
+.tabla-ejemplos-er div{
+  padding:15px;
+  background:#f8fbff;
+  border:1px solid #d5e6ff;
+  color:#334155;
+  line-height:1.5;
+}
+
+.tabla-ejemplos-er .th{
+  background:#163a70;
+  color:white;
+  font-weight:900;
+  text-align:center;
+}
+
+@media(max-width:850px){
+  .unidad-container{
+    padding:22px;
+  }
+
+  .unidad-header h1{
+    font-size:32px;
+  }
+
+  .operadores-grid,
+  .aplicaciones-grid,
+  .tabla-ejemplos-er{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+{% endblock %}

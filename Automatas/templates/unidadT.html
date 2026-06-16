@@ -1,0 +1,484 @@
+{% extends "base.html" %}
+
+{% block title %} UNIDAD TRES {% endblock %}
+
+{% block body %}
+
+<div class="course-app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-mini">⛓️</div>
+      <div>
+        <h2>Autómatas</h2>
+        <p>Teoría que se mueve</p>
+      </div>
+    </div>
+
+    <a class="side-home active" href="/">⌂ Inicio</a>
+
+    <div class="side-section">
+      <span>TEMARIO</span>
+
+      <a href="/unidadU" class="side-unit u1">
+        <b>1</b>
+        <p>Introducción a la Teoría de Lenguajes Formales</p>
+      </a>
+
+      <a href="/unidadD" class="side-unit u2">
+        <b>2</b>
+        <p>Expresiones Regulares</p>
+      </a>
+
+      <a href="/unidadT" class="side-unit u3">
+        <b>3</b>
+        <p>Autómatas Finitos</p>
+      </a>
+
+      <a href="/unidadCu" class="side-unit u4">
+        <b>4</b>
+        <p>Análisis Léxico</p>
+      </a>
+
+      <a href="/unidadC" class="side-unit u5">
+        <b>5</b>
+        <p>Análisis Sintáctico</p>
+      </a>
+
+      <a href="/unidadS" class="side-unit u6">
+        <b>6</b>
+        <p>Máquinas de Turing</p>
+      </a>
+    </div>
+
+    <div class="side-section extras">
+      <span>EXTRAS</span>
+      <a href="/recursos" class="extra-link">📚 Recursos</a>
+    </div>
+  </aside>
+
+
+<section class="unidad-page unidad-3">
+
+  <div class="unidad-container">
+
+    <header class="unidad-header">
+      <span class="tag-unidad">TERCERA UNIDAD</span>
+      <h1>Autómatas Finitos</h1>
+      <p>
+        En esta unidad se estudian los autómatas finitos como modelos matemáticos capaces
+        de reconocer lenguajes regulares. Se analizan sus conceptos principales, su clasificación,
+        la conversión de autómatas no deterministas a deterministas, la relación con expresiones
+        regulares, la minimización de estados y sus aplicaciones.
+      </p>
+    </header>
+
+    <article class="tema-card">
+      <h2>3.1 Conceptos: Definición y Clasificación de Autómata Finito</h2>
+
+      <p>
+        Un autómata finito es un modelo abstracto de computación que procesa una cadena de entrada
+        símbolo por símbolo. Durante este proceso, el autómata cambia de un estado a otro de acuerdo
+        con una función de transición previamente definida. Al finalizar la lectura de la cadena, el
+        autómata determina si dicha cadena es aceptada o rechazada.
+      </p>
+
+      <p>
+        Formalmente, un autómata finito se compone de un conjunto finito de estados, un alfabeto,
+        una función de transición, un estado inicial y un conjunto de estados finales o de aceptación.
+        Su principal característica es que no utiliza memoria adicional, por lo que solo puede reconocer
+        lenguajes regulares.
+      </p>
+
+      <div class="ejemplo-box">
+        <strong>Elementos:</strong>
+        <span>Q: estados</span>
+        <span>Σ: alfabeto</span>
+        <span>δ: transición</span>
+        <span>q0: inicial</span>
+        <span>F: finales</span>
+      </div>
+
+      <p>
+        Los autómatas finitos se clasifican principalmente en deterministas y no deterministas.
+        Ambos tienen la misma capacidad para reconocer lenguajes regulares, aunque su forma de
+        procesamiento puede ser diferente.
+      </p>
+    </article>
+
+    <article class="tema-card">
+      <h2>Autómata Finito Determinista y No Determinista</h2>
+
+      <p>
+        Un Autómata Finito Determinista, conocido como AFD, tiene una sola transición posible para
+        cada combinación de estado y símbolo de entrada. Esto significa que, en cualquier momento,
+        el camino que seguirá el autómata está completamente definido.
+      </p>
+
+      <p>
+        En cambio, un Autómata Finito No Determinista, conocido como AFND, puede tener varias
+        transiciones posibles para un mismo símbolo desde un mismo estado, o incluso transiciones
+        vacías. Aunque esto parece hacerlo más flexible, cualquier AFND puede convertirse en un AFD
+        equivalente.
+      </p>
+
+      <div class="comparacion-grid">
+        <div>
+          <h3>AFD</h3>
+          <p>Una sola transición por símbolo.</p>
+          <span>δ(q, a) = q1</span>
+        </div>
+
+        <div>
+          <h3>AFND</h3>
+          <p>Puede tener varios caminos posibles.</p>
+          <span>δ(q, a) = {q1, q2}</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>3.2 Conversión de un AFND a un AFD</h2>
+
+      <p>
+        La conversión de un Autómata Finito No Determinista a un Autómata Finito Determinista
+        se realiza mediante el método de construcción por subconjuntos. Este procedimiento consiste
+        en representar cada estado del nuevo AFD como un conjunto de estados del AFND original.
+      </p>
+
+      <p>
+        El objetivo de esta conversión es eliminar el no determinismo, de modo que para cada estado
+        del nuevo autómata y para cada símbolo de entrada exista una única transición posible.
+        Aunque el AFD resultante puede tener más estados, reconoce exactamente el mismo lenguaje que
+        el AFND inicial.
+      </p>
+
+      <div class="pasos-grid">
+        <div><b>1</b><span>Identificar el estado inicial del AFND.</span></div>
+        <div><b>2</b><span>Formar subconjuntos de estados alcanzables.</span></div>
+        <div><b>3</b><span>Calcular transiciones para cada símbolo.</span></div>
+        <div><b>4</b><span>Marcar estados finales equivalentes.</span></div>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>3.3 Representación de ER usando AFND</h2>
+
+      <p>
+        Las expresiones regulares pueden representarse mediante autómatas finitos no deterministas.
+        Esto permite transformar un patrón escrito como expresión regular en un modelo gráfico o
+        matemático que reconoce exactamente el mismo lenguaje.
+      </p>
+
+      <p>
+        Para construir un AFND a partir de una expresión regular, se utilizan estructuras básicas
+        para símbolos individuales y después se combinan mediante operaciones como unión, concatenación
+        y cerradura de Kleene. Esta relación es importante porque conecta las expresiones regulares
+        con los autómatas finitos.
+      </p>
+
+      <div class="ejemplo-box morado">
+        <strong>Ejemplo:</strong>
+        <span>ER: (a|b)*abb</span>
+        <span>Lenguaje: cadenas que terminan en abb</span>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>3.4 Minimización de estados en un AF</h2>
+
+      <p>
+        La minimización de estados consiste en reducir la cantidad de estados de un autómata finito
+        sin cambiar el lenguaje que reconoce. Este proceso permite obtener un autómata más simple,
+        eficiente y fácil de analizar.
+      </p>
+
+      <p>
+        Para minimizar un autómata se identifican estados equivalentes, es decir, estados que tienen
+        el mismo comportamiento frente a las cadenas de entrada. Posteriormente, estos estados se
+        agrupan para construir un autómata equivalente con menor número de estados.
+      </p>
+
+      <div class="ejemplo-box verde">
+        <strong>Objetivo:</strong>
+        <span>Menos estados</span>
+        <span>Mismo lenguaje</span>
+        <span>Mayor eficiencia</span>
+      </div>
+    </article>
+
+    <article class="tema-card">
+      <h2>3.5 Aplicaciones: definición de un caso de estudio</h2>
+
+      <p>
+        Los autómatas finitos tienen aplicaciones en múltiples áreas de la computación. Se utilizan
+        para validar cadenas, diseñar analizadores léxicos, modelar protocolos, controlar sistemas
+        digitales y representar comportamientos que dependen de estados.
+      </p>
+
+      <p>
+        Un caso de estudio común es la validación de una contraseña, una matrícula o un identificador.
+        El autómata puede diseñarse para aceptar únicamente aquellas cadenas que cumplen una estructura
+        específica y rechazar las que no respetan el formato establecido.
+      </p>
+
+      <div class="aplicaciones-grid">
+        <div>
+          <h3>Validación</h3>
+          <p>Correos, matrículas, contraseñas y formatos.</p>
+        </div>
+
+        <div>
+          <h3>Compiladores</h3>
+          <p>Reconocimiento de tokens durante el análisis léxico.</p>
+        </div>
+
+        <div>
+          <h3>Protocolos</h3>
+          <p>Modelado de estados en redes y comunicación.</p>
+        </div>
+
+        <div>
+          <h3>Sistemas digitales</h3>
+          <p>Controladores, circuitos secuenciales y máquinas de estados.</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="resumen-unidad">
+      <h2>Resumen de la unidad</h2>
+      <p>
+        La Unidad 3 explica los autómatas finitos, sus elementos y su clasificación en AFD y AFND.
+        También aborda la conversión de AFND a AFD, la representación de expresiones regulares
+        mediante AFND, la minimización de estados y las aplicaciones reales de estos modelos en
+        compiladores, validación de cadenas y sistemas basados en estados.
+      </p>
+    </section>
+
+  </div>
+
+  <section class="mapa-radial-final">
+    <h2>Mapa mental de la Unidad 3</h2>
+
+    <div class="mindmap-radial">
+      <div class="mindmap-line branch-1"></div>
+      <div class="mindmap-line branch-2"></div>
+      <div class="mindmap-line branch-3"></div>
+      <div class="mindmap-line branch-4"></div>
+      <div class="mindmap-line branch-5"></div>
+
+      <div class="mindmap-node center">
+        <h3>Unidad 3</h3>
+        <p>Autómatas Finitos</p>
+      </div>
+
+      <div class="mindmap-node node-1 azul">
+        <h3>3.1 Conceptos</h3>
+        <p>Estados, alfabeto, transición, estado inicial y finales.</p>
+        <span>AF = (Q,Σ,δ,q0,F)</span>
+      </div>
+
+      <div class="mindmap-node node-2 morado">
+        <h3>3.2 AFND → AFD</h3>
+        <p>Conversión mediante construcción por subconjuntos.</p>
+        <span>{q0,q1}</span>
+      </div>
+
+      <div class="mindmap-node node-3 verde">
+        <h3>3.3 ER usando AFND</h3>
+        <p>Las expresiones regulares pueden representarse con autómatas.</p>
+        <span>(a|b)*abb</span>
+      </div>
+
+      <div class="mindmap-node node-4 amarillo">
+        <h3>3.4 Minimización</h3>
+        <p>Reduce estados equivalentes sin cambiar el lenguaje.</p>
+        <span>Mismo L</span>
+      </div>
+
+      <div class="mindmap-node node-5 rojo">
+        <h3>3.5 Aplicaciones</h3>
+        <p>Validadores, compiladores, protocolos y sistemas digitales.</p>
+        <span>Casos reales</span>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<style>
+.unidad-page{
+  min-height:100vh;
+  padding:120px 25px 60px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(96,165,250,.10), transparent 32%),
+    radial-gradient(circle at 88% 12%, rgba(52,211,153,.08), transparent 34%),
+    radial-gradient(circle at 76% 84%, rgba(168,85,247,.07), transparent 36%),
+    linear-gradient(135deg, #030b1f, #06142e, #020617);
+}
+
+.unidad-container{
+  max-width:1180px;
+  margin:auto;
+  background:#bbd2f0;
+  padding:38px;
+  border-radius:24px;
+  box-shadow:0 12px 35px rgba(16,58,112,.16);
+}
+
+.unidad-header{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.tag-unidad{
+  display:inline-block;
+  background:#eaf3ff;
+  color:#163a70;
+  padding:9px 18px;
+  border-radius:999px;
+  font-weight:900;
+  margin-bottom:14px;
+}
+
+.unidad-header h1{
+  color:#12325d;
+  font-size:42px;
+  margin:0 0 12px;
+}
+
+.unidad-header p,
+.tema-card p,
+.resumen-unidad p{
+  text-align:justify;
+  line-height:1.8;
+  color:#334155;
+}
+
+.tema-card,
+.resumen-unidad{
+  background:#eaf3ff;
+  border-left:7px solid #4e8cff;
+  padding:28px;
+  margin:28px 0;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+}
+
+.tema-card h2,
+.resumen-unidad h2{
+  color:#163a70;
+  margin-bottom:14px;
+}
+
+.ejemplo-box{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+  padding:15px;
+  border-radius:16px;
+  background:#dbeafe;
+}
+
+.ejemplo-box strong{
+  color:#12325d;
+}
+
+.ejemplo-box span{
+  background:#f8fbff;
+  color:#12325d;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:900;
+}
+
+.ejemplo-box.verde{
+  background:#dcfce7;
+}
+
+.ejemplo-box.morado{
+  background:#ede9fe;
+}
+
+.comparacion-grid,
+.pasos-grid,
+.aplicaciones-grid{
+  display:grid;
+  gap:16px;
+  margin-top:20px;
+}
+
+.comparacion-grid{
+  grid-template-columns:repeat(2,1fr);
+}
+
+.pasos-grid,
+.aplicaciones-grid{
+  grid-template-columns:repeat(4,1fr);
+}
+
+.comparacion-grid div,
+.pasos-grid div,
+.aplicaciones-grid div{
+  background:#f8fbff;
+  border:2px solid #d5e6ff;
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 5px 14px rgba(22,58,112,.08);
+}
+
+.comparacion-grid h3,
+.aplicaciones-grid h3{
+  color:#163a70;
+  margin:0 0 8px;
+}
+
+.comparacion-grid span{
+  display:inline-block;
+  background:#dbeafe;
+  color:#12325d;
+  padding:7px 12px;
+  border-radius:999px;
+  font-weight:900;
+  margin-top:8px;
+}
+
+.pasos-grid b{
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#163a70;
+  color:white;
+  margin-bottom:10px;
+}
+
+.pasos-grid span{
+  color:#334155;
+  line-height:1.6;
+}
+
+.aplicaciones-grid p{
+  margin:0;
+  line-height:1.6;
+}
+
+@media(max-width:850px){
+  .unidad-container{
+    padding:22px;
+  }
+
+  .unidad-header h1{
+    font-size:32px;
+  }
+
+  .comparacion-grid,
+  .pasos-grid,
+  .aplicaciones-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+{% endblock %}

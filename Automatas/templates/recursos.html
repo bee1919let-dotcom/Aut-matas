@@ -1,0 +1,472 @@
+{% extends "base.html" %}
+
+{% block title %} RECURSOS {% endblock %}
+
+{% block body %}
+
+<section class="recursos-page">
+  <div class="recursos-container">
+
+    <header class="recursos-header">
+      <h1>Recursos de Lenguajes y Autómatas</h1>
+      <p>
+        En esta sección encontrarás materiales útiles para reforzar los temas del curso:
+        libros,herramientas y recomendaciones de estudio para comprender
+        mejor los lenguajes formales, autómatas, gramáticas y máquinas de Turing.
+      </p>
+    </header>
+
+    <section class="bloque-recursos">
+      <div class="bloque-title">
+        <h2>Libros recomendados</h2>
+        <p>Material bibliográfico para estudiar teoría, ejemplos y aplicaciones.</p>
+      </div>
+
+      <div class="libros-grid">
+
+        <a class="libro-card libro-1" target="_blank"
+           href="https://www.mat.uson.mx/~oliviagutu/LIBRO_AUTOMATAS.pdf">
+          <div class="libro-top">
+            <span class="libro-icon">📘</span>
+            <span class="badge">PDF</span>
+          </div>
+          <h3>Lenguajes formales y autómatas</h3>
+          <p>
+            Recurso enfocado en los fundamentos de lenguajes formales, autómatas,
+            gramáticas y conceptos esenciales de la materia.
+          </p>
+          <strong>Abrir libro →</strong>
+        </a>
+
+        <a class="libro-card libro-2" target="_blank"
+           href="https://books.google.com/books?id=5jp3bforBB8C&printsec=copyright&hl=es">
+          <div class="libro-top">
+            <span class="libro-icon">📗</span>
+            <span class="badge">Google Books</span>
+          </div>
+          <h3>Autómatas programables y sistemas de automatización</h3>
+          <p>
+            Libro orientado a la automatización, sistemas de control y aplicaciones
+            de autómatas programables.
+          </p>
+          <strong>Abrir libro →</strong>
+        </a>
+
+        <a class="libro-card libro-3" target="_blank"
+           href="https://reflection.uniovi.es/ortin/publications/automata.pdf">
+          <div class="libro-top">
+            <span class="libro-icon">📙</span>
+            <span class="badge">PDF</span>
+          </div>
+          <h3>Lenguajes, Gramáticas y Autómatas</h3>
+          <p>
+            Material académico sobre lenguajes formales, gramáticas, expresiones
+            regulares y modelos de reconocimiento.
+          </p>
+          <strong>Abrir libro →</strong>
+        </a>
+
+        <a class="libro-card libro-4" target="_blank"
+           href="https://xamanek.izt.uam.mx/map/cursos/Automatas-HMU08.pdf">
+          <div class="libro-top">
+            <span class="libro-icon">📕</span>
+            <span class="badge">PDF</span>
+          </div>
+          <h3>Teoría de autómatas, Lenguajes y computación</h3>
+          <p>
+            Texto de apoyo para comprender la teoría de autómatas, lenguajes
+            formales y fundamentos de la computación.
+          </p>
+          <strong>Abrir libro →</strong>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="bloque-recursos">
+      <div class="bloque-title">
+        <h2>Herramientas</h2>
+        <p>Apoyos interactivos para practicar la construcción y simulación de autómatas.</p>
+      </div>
+
+      <div class="herramientas-grid">
+
+
+        <a class="tool-card" target="_blank" href="https://www.jflap.org/">
+          <div class="tool-icon">⚙️</div>
+          <div>
+            <h3>JFLAP</h3>
+            <p>Herramienta clásica para trabajar con AFD, AFND, expresiones regulares, gramáticas y MT.</p>
+          </div>
+          <span>Entrar →</span>
+        </a>
+
+        <a class="tool-card" target="_blank" href="https://regex101.com/">
+          <div class="tool-icon">🔎</div>
+          <div>
+            <h3>Regex101</h3>
+            <p>Plataforma para practicar expresiones regulares y analizar coincidencias paso a paso.</p>
+          </div>
+          <span>Entrar →</span>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="bloque-recursos doble">
+      <div class="mini-panel">
+        <h2>Forma sugerida de estudio</h2>
+
+        <div class="ruta-lista">
+          <div><b>1</b><span>Repasa alfabetos, cadenas y lenguajes.</span></div>
+          <div><b>2</b><span>Practica expresiones regulares con ejemplos simples.</span></div>
+          <div><b>3</b><span>Construye AFD y AFND para cadenas concretas.</span></div>
+          <div><b>4</b><span>Relaciona autómatas con análisis léxico.</span></div>
+          <div><b>5</b><span>Estudia gramáticas y árboles de derivación.</span></div>
+          <div><b>6</b><span>Conecta todo con Máquinas de Turing.</span></div>
+        </div>
+      </div>
+
+      <div class="mini-panel">
+        <h2>Videos sugeridos</h2>
+
+        <div class="video-lista">
+          <a target="_blank" href="https://www.youtube.com/results?search_query=automatas+finitos+deterministas">
+            ▶ Autómatas Finitos Deterministas
+          </a>
+
+          <a target="_blank" href="https://www.youtube.com/results?search_query=expresiones+regulares+automatas">
+            ▶ Expresiones Regulares y Autómatas
+          </a>
+
+          <a target="_blank" href="https://www.youtube.com/results?search_query=maquina+de+turing+explicacion">
+            ▶ Máquina de Turing explicación
+          </a>
+
+          <a target="_blank" href="https://www.youtube.com/results?search_query=gramaticas+libres+de+contexto">
+            ▶ Gramáticas Libres de Contexto
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<style>
+.recursos-page{
+  min-height:100vh;
+  padding:120px 25px 60px;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(96,165,250,.24), transparent 35%),
+    radial-gradient(circle at 85% 12%, rgba(52,211,153,.18), transparent 30%),
+    radial-gradient(circle at 75% 82%, rgba(168,85,247,.16), transparent 35%),
+    linear-gradient(135deg, #030b1f, #061a3c, #020617);
+}
+
+.recursos-container{
+  max-width:1180px;
+  margin:auto;
+  background:#bbd2f0;
+  padding:38px;
+  border-radius:24px;
+  box-shadow:0 12px 35px rgba(16,58,112,.16);
+}
+
+.recursos-header{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.tag-recursos{
+  display:inline-block;
+  background:#eaf3ff;
+  color:#163a70;
+  padding:9px 18px;
+  border-radius:999px;
+  font-weight:900;
+  margin-bottom:14px;
+}
+
+.recursos-header h1{
+  color:#12325d;
+  font-size:42px;
+  margin:0 0 12px;
+}
+
+.recursos-header p{
+  max-width:900px;
+  margin:auto;
+  text-align:justify;
+  line-height:1.8;
+  color:#31445f;
+}
+
+.bloque-recursos{
+  background:#eaf3ff;
+  padding:28px;
+  margin:28px 0;
+  border-radius:22px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+}
+
+.bloque-title{
+  margin-bottom:22px;
+}
+
+.bloque-title h2,
+.mini-panel h2{
+  color:#163a70;
+  margin:0 0 8px;
+}
+
+.bloque-title p{
+  margin:0;
+  color:#334155;
+  line-height:1.7;
+}
+
+.libros-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:24px;
+}
+
+.libro-card{
+  min-height:280px;
+  padding:25px;
+  border-radius:20px;
+  text-decoration:none;
+  color:#12325d;
+  box-shadow:0 8px 20px rgba(22,58,112,.10);
+  transition:.3s ease;
+  border-left:8px solid;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.libro-card:hover,
+.tool-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 14px 28px rgba(22,58,112,.20);
+}
+
+.libro-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.libro-icon{
+  font-size:46px;
+}
+
+.badge{
+  padding:7px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.55);
+  color:#12325d;
+  font-size:13px;
+  font-weight:900;
+}
+
+.libro-card h3{
+  color:#163a70;
+  font-size:23px;
+  margin:15px 0 10px;
+}
+
+.libro-card p{
+  color:#334155;
+  line-height:1.7;
+  text-align:justify;
+}
+
+.libro-card strong{
+  margin-top:12px;
+  color:#12325d;
+}
+
+.libro-1{
+  border-color:#2563eb;
+  background:#dbeafe;
+}
+
+.libro-2{
+  border-color:#16a34a;
+  background:#dcfce7;
+}
+
+.libro-3{
+  border-color:#f59e0b;
+  background:#fef3c7;
+}
+
+.libro-4{
+  border-color:#dc2626;
+  background:#fee2e2;
+}
+
+.herramientas-grid{
+  display:grid;
+  gap:18px;
+}
+
+.tool-card{
+  display:grid;
+  grid-template-columns:70px 1fr auto;
+  align-items:center;
+  gap:18px;
+  padding:22px;
+  border-radius:18px;
+  text-decoration:none;
+  color:#12325d;
+  background:#dbeafe;
+  border-left:7px solid #2563eb;
+  transition:.3s ease;
+}
+
+.tool-icon{
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#f8fbff;
+  font-size:30px;
+  box-shadow:0 5px 15px rgba(22,58,112,.12);
+}
+
+.tool-card h3{
+  margin:0 0 6px;
+  color:#163a70;
+}
+
+.tool-card p{
+  margin:0;
+  color:#334155;
+  line-height:1.6;
+  text-align:justify;
+}
+
+.tool-card span{
+  font-weight:900;
+  color:#163a70;
+}
+
+.doble{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  background:transparent;
+  padding:0;
+  box-shadow:none;
+}
+
+.mini-panel{
+  background:#eaf3ff;
+  padding:28px;
+  border-radius:22px;
+  box-shadow:0 8px 24px rgba(22,58,112,.12);
+}
+
+.ruta-lista{
+  display:grid;
+  gap:12px;
+  margin-top:18px;
+}
+
+.ruta-lista div{
+  display:grid;
+  grid-template-columns:42px 1fr;
+  align-items:center;
+  gap:14px;
+  background:#dbeafe;
+  padding:13px;
+  border-radius:14px;
+}
+
+.ruta-lista b{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#163a70;
+  color:white;
+  display:grid;
+  place-items:center;
+}
+
+.ruta-lista span{
+  color:#334155;
+  line-height:1.5;
+}
+
+.video-lista{
+  display:grid;
+  gap:14px;
+  margin-top:18px;
+}
+
+.video-lista a:nth-child(1){
+  background:#dbeafe;
+  border-left:7px solid #2563eb;
+}
+
+.video-lista a:nth-child(2){
+  background:#dcfce7;
+  border-left:7px solid #16a34a;
+}
+
+.video-lista a:nth-child(3){
+  background:#fef3c7;
+  border-left:7px solid #f59e0b;
+}
+
+.video-lista a:nth-child(4){
+  background:#fee2e2;
+  border-left:7px solid #dc2626;
+}
+
+.video-lista a{
+  display:block;
+  padding:15px;
+  border-radius:14px;
+  color:#12325d;
+  text-decoration:none;
+  font-weight:800;
+  transition:.25s;
+  box-shadow:0 6px 16px rgba(22,58,112,.10);
+}
+
+.video-lista a:hover{
+  transform:translateX(5px);
+  filter:brightness(.96);
+}
+
+@media(max-width:850px){
+  .recursos-container{
+    padding:22px;
+  }
+
+  .recursos-header h1{
+    font-size:32px;
+  }
+
+  .libros-grid,
+  .doble{
+    grid-template-columns:1fr;
+  }
+
+  .tool-card{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .tool-card p{
+    text-align:center;
+  }
+}
+</style>
+
+{% endblock %}

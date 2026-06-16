@@ -1,0 +1,209 @@
+
+{%extends "base.html" %} 
+
+{% block title%} MENU {% endblock %}
+
+{% block body %}
+
+<div class="course-app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-mini">⛓️</div>
+      <div>
+        <h2>Autómatas</h2>
+        <p>Teoría que se mueve</p>
+      </div>
+    </div>
+
+    <a class="side-home active" href="/">⌂ Inicio</a>
+
+    <div class="side-section">
+      <span>TEMARIO</span>
+
+      <a href="/unidadU" class="side-unit u1">
+        <b>1</b>
+        <p>Introducción a la Teoría de Lenguajes Formales</p>
+      </a>
+
+      <a href="/unidadD" class="side-unit u2">
+        <b>2</b>
+        <p>Expresiones Regulares</p>
+      </a>
+
+      <a href="/unidadT" class="side-unit u3">
+        <b>3</b>
+        <p>Autómatas Finitos</p>
+      </a>
+
+      <a href="/unidadCu" class="side-unit u4">
+        <b>4</b>
+        <p>Análisis Léxico</p>
+      </a>
+
+      <a href="/unidadC" class="side-unit u5">
+        <b>5</b>
+        <p>Análisis Sintáctico</p>
+      </a>
+
+      <a href="/unidadS" class="side-unit u6">
+        <b>6</b>
+        <p>Máquinas de Turing</p>
+      </a>
+    </div>
+
+    <div class="side-section extras">
+      <span>EXTRAS</span>
+      <a href="/recursos" class="extra-link">📚 Recursos</a>
+    </div>
+  </aside>
+
+  <main class="main-course">
+    <header class="topbar">
+      <div class="node-q0">q0</div>
+
+      <div class="search-box">
+        INDAGA, DESCUBRE, APRENDE Y REFUERZA
+      </div>
+
+      <div class="node-q0">q0</div>
+      
+
+    
+    </header>
+
+    <section class="course-content">
+      <div class="content-title">
+        <h1>Temario del curso</h1>
+        <p>Explora cada unidad y descubre los conceptos fundamentales de la teoría de lenguajes y autómatas.</p>
+      </div>
+
+      <div class="units-grid">
+        <article class="unit-card card-cyan">
+          <div class="unit-head">
+            <span class="num">1</span>
+            <h2>Introducción a la Teoría de Lenguajes Formales</h2>
+            <a href="/unidadU">→</a>
+          </div>
+
+          <div class="visual automata-line">Σ → w → L</div>
+
+          <ul>
+            <li>1.1 Alfabeto</li>
+            <li>1.2 Cadenas</li>
+            <li>1.3 Lenguajes, tipos y herramientas</li>
+            <li>1.4 Estructura de un traductor</li>
+            <li>1.5 Fases de un compilador</li>
+          </ul>
+
+          <a class="view-btn" href="/unidadU">Ver unidad →</a>
+        </article>
+
+        <article class="unit-card card-purple">
+          <div class="unit-head">
+            <span class="num">2</span>
+            <h2>Expresiones Regulares</h2>
+            <a href="/unidadD">→</a>
+          </div>
+
+          <div class="visual regex">(a|b)*abb</div>
+
+          <ul>
+            <li>2.1 Definición formal de una ER</li>
+            <li>2.2 Diseño de ER</li>
+            <li>2.3 Aplicaciones en problemas reales</li>
+          </ul>
+
+          <a class="view-btn" href="/unidadD">Ver unidad →</a>
+        </article>
+
+        <article class="unit-card card-pink">
+          <div class="unit-head">
+            <span class="num">3</span>
+            <h2>Autómatas Finitos</h2>
+            <a href="/unidadT">→</a>
+          </div>
+
+          <div class="visual automata-dots">q0 ─0→ q1 ─1→ q2</div>
+
+          <ul>
+            <li>3.1 Definición y clasificación de AF</li>
+            <li>3.2 Conversión de AFND a AFD</li>
+            <li>3.3 Representación de ER usando AFND</li>
+            <li>3.4 Minimización de estados</li>
+            <li>3.5 Aplicaciones</li>
+          </ul>
+
+          <a class="view-btn" href="/unidadT">Ver unidad →</a>
+        </article>
+
+        <article class="unit-card card-yellow">
+          <div class="unit-head">
+            <span class="num">4</span>
+            <h2>Análisis Léxico</h2>
+            <a href="/unidadCu">→</a>
+          </div>
+
+          <div class="visual book">TOKEN | LEXEMA | PATRÓN</div>
+
+          <ul>
+            <li>4.1 Funciones del analizador léxico</li>
+            <li>4.2 Componentes léxicos, patrones y lexemas</li>
+            <li>4.3 Creación de tabla de tokens</li>
+            <li>4.4 Errores léxicos</li>
+            <li>4.5 Generadores de analizadores léxicos</li>
+            <li>4.6 Aplicaciones</li>
+          </ul>
+
+          <a class="view-btn" href="/unidadCu">Ver unidad →</a>
+        </article>
+
+        <article class="unit-card card-green">
+          <div class="unit-head">
+            <span class="num">5</span>
+            <h2>Análisis Sintáctico</h2>
+            <a href="/unidadC">→</a>
+          </div>
+
+          <div class="visual grammar">S → aA | bB</div>
+
+          <ul>
+            <li>5.1 Definición y clasificación de gramáticas</li>
+            <li>5.2 Gramáticas Libres de Contexto</li>
+            <li>5.3 Árboles de derivación</li>
+            <li>5.4 Formas normales de Chomsky</li>
+            <li>5.5 Diagramas de sintaxis</li>
+            <li>5.6 Eliminación de ambigüedad</li>
+            <li>5.7 Tipos de analizadores sintácticos</li>
+            <li>5.8 First y Follow</li>
+            <li>5.9 Manejo de errores</li>
+            <li>5.10 Generadores sintácticos</li>
+          </ul>
+
+          <a class="view-btn" href="/unidadC">Ver unidad →</a>
+        </article>
+
+        <article class="unit-card card-blue">
+          <div class="unit-head">
+            <span class="num">6</span>
+            <h2>Máquinas de Turing</h2>
+            <a href="/unidadS">→</a>
+          </div>
+
+          <div class="visual tape">… | a | b | □ | q1 | …</div>
+
+          <ul>
+            <li>6.1 Definición formal MT</li>
+            <li>6.2 Construcción modular de una MT</li>
+            <li>6.3 Lenguajes aceptados por la MT</li>
+          </ul>
+
+          <a class="view-btn" href="/unidadS">Ver unidad →</a>
+        </article>
+      </div>
+
+     
+    </section>
+  </main>
+</div>
+
+{% endblock %}
